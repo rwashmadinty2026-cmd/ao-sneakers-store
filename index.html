@@ -219,25 +219,43 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:transpa
 <div><h4>تواصل</h4><ul><li>الهرم، الجيزة — مصر</li><li dir="ltr" style="text-align:right">+20 11 10141818</li><li>مفتوح يومياً</li><li><a href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">فيسبوك</a></li></ul></div>
 </div>
 <div class="copy">© <span id="yr"></span> Always Original — AO Sneakers Store · جميع المنتجات أصلية 100%</div>
-</div></footer>
+</div><div style="text-align:center;padding:0 20px 18px"><a href="/admin" style="color:#52525b;font-size:12px;font-weight:700">دخول الأدمن</a></div>
+<div style="border-top:1px solid rgba(255,255,255,.12);margin-top:10px">
+  <div style="max-width:1200px;margin:0 auto;padding:28px 20px 8px;text-align:center">
+    <img src="/omarx-logo.png" alt="OmarX" style="width:150px;max-width:60vw;height:auto;margin:0 auto 10px;border-radius:12px">
+    <p style="font-weight:800;color:#fff;font-size:14px;margin-bottom:4px">Design &amp; Production: <span style="color:#c9a227">OmarX</span></p>
+    <p style="font-weight:600;color:#a1a1aa;font-size:13px;line-height:1.9">Phone: <a href="tel:+201065702869" dir="ltr" style="color:#e3c04a;font-weight:700">01065702869</a></p>
+    <p style="font-weight:600;color:#a1a1aa;font-size:13px;line-height:1.9">Email: <a href="mailto:omarx.company@gmail.com" style="color:#e3c04a;font-weight:700">omarx.company@gmail.com</a></p>
+  </div>
+</div>
+</footer>
 <a class="wafloat" id="waFloat" target="_blank" rel="noreferrer" aria-label="واتساب">✆</a>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="/ao-store.js"></script>
 <script>
 var WA="201110141818";
 var U=function(id,w){return "https://images.unsplash.com/"+id+"?q=80&w="+(w||1000)+"&auto=format&fit=crop"};
-var PRODUCTS=[
-{id:"nike-air-max-90-premium",name:"Nike Air Max 90 Premium",brand:"Nike",category:"Running",price:6850,oldPrice:7900,image:U("photo-1549298916-b41d501d3772"),sizes:[40,41,42,43,44,45],badge:"الأكثر مبيعاً",colorway:"Black / Black",featured:1,desc:"أيقونة الـ Air Max الكلاسيكية بخامات بريميوم ووحدة Air مرئية لامتصاص الصدمات. قطعة أصلية 100% بالعلبة، مريحة للبس اليومي والجري الخفيف."},
-{id:"nike-air-max-2017",name:"Nike Air Max 2017",brand:"Nike",category:"Running",price:7200,image:U("photo-1512374382149-233c42b6a83b"),sizes:[41,42,43,44,45],colorway:"Triple Black",featured:1,desc:"وحدة Air كاملة الطول مع جزء علوي من الشبك الهندسي لراحة وتهوية عالية. إصدار أسود كامل — أصلي بالعلبة من AO."},
-{id:"adidas-galaxy",name:"Adidas Galaxy Running",brand:"Adidas",category:"Running",price:3450,oldPrice:4100,image:U("photo-1608231387042-66d1773070a5"),sizes:[40,41,42,43,44],badge:"عرض خاص",colorway:"Grey / Black / White",featured:1,desc:"حذاء جري يومي خفيف بنعل Cloudfoam مريح وشبك قابل للتنفس. اختيار عملي ممتاز للجامعة والشغل والرياضة — أصلي 100%."},
-{id:"adidas-runfalcon-6",name:"Adidas Runfalcon 6 Cloudfoam",brand:"Adidas",category:"Running",price:3650,image:U("photo-1595950653106-6c9ebd614d3a"),sizes:[41,42,43,44,45],colorway:"Grey Two / Dark Blue",desc:"نعل Cloudfoam لامتصاص ممتاز للصدمات ووزن خفيف للجري لمسافات طويلة. أصلي بالعلبة مع ضمان AO للأصالة."},
-{id:"puma-velocity-nitro",name:"Puma Velocity Nitro",brand:"Puma",category:"Running",price:5200,image:U("photo-1606107557195-0e29a4b5b4aa"),sizes:[40,41,42,43,44],badge:"جديد",colorway:"White / Black",featured:1,desc:"تقنية Nitro الرغوية من Puma لاستجابة عالية في كل خطوة، مع تصميم نظيف بريميوم. أصلي 100% من Always Original."},
-{id:"nike-mercurial-cleats",name:"Nike Mercurial Vapor FG",brand:"Nike",category:"Soccer",price:8900,oldPrice:10200,image:U("photo-1511886929837-354d827aae26"),sizes:[40,41,42,43,44,45],badge:"Soccer",colorway:"Black / Gold",featured:1,desc:"حذاء كرة قدم احترافي للملاعب الطبيعية بخفة استثنائية وقبضة ممتازة. مصمم للسرعة والانطلاق — أصلي بالعلبة."},
-{id:"new-balance-fresh-foam",name:"New Balance Fresh Foam X",brand:"New Balance",category:"Running",price:5400,image:U("photo-1552346154-21d32810aba3"),sizes:[41,42,43,44],colorway:"Grey / White",desc:"راحة Fresh Foam الأسطورية للجري والمشي الطويل، بثبات عالٍ وخامات بريميوم. أصلي 100% من AO Sneakers Store."},
-{id:"adidas-advantage",name:"Adidas Advantage Original",brand:"Adidas",category:"Running",price:3100,oldPrice:3600,image:U("photo-1560769629-975ec94e6a86"),sizes:[40,41,42,43],badge:"وصل حديثاً",colorway:"Black / Gold Edition",desc:"إصدار Advantage الأصلي بالعلبة — مظهر نظيف وبسيط يناسب كل إطلالاتك. متوفر الآن لدى Always Original في الهرم، جيزة."}
-];
+var PRODUCTS=(window.AOStore?AOStore.getProducts():[]);
 var BRANDS=["Nike","Adidas","Puma","Under Armour","New Balance"];
 var ALL_SIZES=[40,41,42,43,44,45];
+function refreshCatalog(){
+try{
+if(!window.AOStore)return;
+var prods=AOStore.getProducts();
+PRODUCTS=prods;
+// keep product shape consistent for storefront (image/price/oldPrice/category)
+PRODUCTS=PRODUCTS.map(function(p){return Object.assign({},p,{image:p.image||p.img||"",category:p.category||p.cat||"Running",oldPrice:(p.oldPrice!=null?p.oldPrice:(p.old||0))});});
+var cats=AOStore.getCategories()||[];
+var brands={};
+PRODUCTS.forEach(function(p){if(p.brand)brands[p.brand]=1;});
+BRANDS=Object.keys(brands).length?Object.keys(brands):["Nike","Adidas","Puma","Under Armour","New Balance"];
+}catch(e){console.warn("catalog refresh",e);}
+}
+refreshCatalog();
 function fmt(n){return n.toLocaleString("en-US")+" ج.م"}
-function waLink(p,size){var lines=["أهلاً Always Original 👋","عاوز أطلب: "+p.name+" ("+p.brand+")",size?("المقاس: "+size):"المقاس: لسه محتاج تأكيد","السعر: "+fmt(p.price)];return "https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"))}
+function waLink(p,size){var pr=p.price;try{if(p.variants&&p.variants.length){var v=p.variants.filter(function(x){return String(x.name)===String(size)})[0];if(v)pr=v.price;}}catch(e){}var lines=["أهلاً Always Original 👋","عاوز أطلب: "+p.name+" ("+p.brand+")",size?("المقاس: "+size):"المقاس: لسه محتاج تأكيد","السعر: "+fmt(pr)];return "https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"))}
 function waGeneral(){return "https://wa.me/"+WA+"?text="+encodeURIComponent("أهلاً Always Original، عندي استفسار عن الأحذية المتاحة 👟")}
 function card(p){return '<a class="card" href="#/product/'+p.id+'"><div class="im"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">Original 100%</span></div><div class="bd"><div class="meta"><b>'+p.brand+'</b><span>'+p.category+'</span></div><h3>'+p.name+'</h3><div class="cw">'+p.colorway+' · مقاسات '+p.sizes.join(" - ")+'</div><div class="price">'+fmt(p.price)+(p.oldPrice?'<s>'+fmt(p.oldPrice)+'</s>':'')+'</div><div class="view">عرض المنتج ←</div></div></a>'}
 function home(){
@@ -279,7 +297,8 @@ if(F.sort==="price-desc")list.sort(function(a,b){return b.price-a.price});
 if(F.sort==="name")list.sort(function(a,b){return a.name.localeCompare(b.name)});
 if(F.sort==="featured")list.sort(function(a,b){return (b.featured?1:0)-(a.featured?1:0)});
 var bopt='<option>الكل</option>'+BRANDS.map(function(b){return '<option'+(F.brand===b?' selected':'')+'>'+b+'</option>'}).join("");
-var copt=['<option'+(F.category==="الكل"?' selected':'')+'>الكل</option>','<option'+(F.category==="Running"?' selected':'')+'>Running</option>','<option'+(F.category==="Soccer"?' selected':'')+'>Soccer</option>'].join("");
+var catNames=(window.AOStore&&AOStore.getCategories&&AOStore.getCategories().length)?AOStore.getCategories().map(function(c){return c.name}):["Running","Soccer"];
+var copt='<option'+(F.category==="الكل"?' selected':'')+'>الكل</option>'+catNames.map(function(c){return '<option'+(F.category===c?' selected':'')+'>'+c+'</option>'}).join("");
 var sopt=[["featured","الأكثر تميزاً"],["price-asc","السعر: من الأقل"],["price-desc","السعر: من الأعلى"],["name","الاسم أبجدياً"]].map(function(o){return '<option value="'+o[0]+'"'+(F.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("");
 var szs='<button class="sz'+(F.size===null?' on':'')+'" onclick="setSize(null)">الكل</button>'+ALL_SIZES.map(function(s){return '<button class="sz'+(F.size===s?' on':'')+'" onclick="setSize('+s+')">'+s+'</button>'}).join("");
 return '<div class="shophead"><div class="wrap"><div class="kicker">AO CATALOG</div><h1 style="font-size:44px">المتجر <span style="color:var(--gold);font-style:italic">الأصلي</span></h1><p>كل القطع أصلية 100% وبالعلبة. صفّي حسب البراند أو الفئة أو المقاس، واطلب مقاسك مباشرة على واتساب.</p></div></div>'
@@ -323,8 +342,9 @@ return '<div class="wrap"><div style="padding-top:26px"><a class="back" href="#/
 +'</div>';
 }
 function pickSize(s,el){SEL=s;document.querySelectorAll(".szbig").forEach(function(b){b.classList.remove("on")});el.classList.add("on");document.getElementById("selLbl").textContent="— المختار: "+s;document.getElementById("perr").textContent=""}
-function order(id){var p=null;PRODUCTS.forEach(function(x){if(x.id===id)p=x});if(!SEL){document.getElementById("perr").textContent="اختار مقاسك الأول 👟";return}window.open(waLink(p,SEL),"_blank")}
-function route(){
+function order(id){var p=null;PRODUCTS.forEach(function(x){if(x.id===id)p=x});if(!SEL){document.getElementById("perr").textContent="اختار مقاسك الأول 👟";return}try{if(window.AOStore&&AOStore.recordOrder)AOStore.recordOrder(p,SEL);}catch(e){console.warn(e)}window.open(waLink(p,SEL),"_blank")}
+function route(keepScroll){
+refreshCatalog();
 var h=location.hash||"#/";
 var app=document.getElementById("app");
 if(h.indexOf("#/shop")===0){
@@ -335,8 +355,9 @@ app.innerHTML=product(decodeURIComponent(h.slice(10)));
 }else{
 app.innerHTML=home();
 }
-window.scrollTo(0,0);
+if(!keepScroll)window.scrollTo(0,0);
 }
+window.route=route;
 document.getElementById("waTop").href=waGeneral();
 document.getElementById("waFloat").href=waGeneral();
 document.getElementById("yr").textContent=new Date().getFullYear();

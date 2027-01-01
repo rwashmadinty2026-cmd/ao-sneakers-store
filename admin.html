@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AO Admin — لوحة تحكم Always Original</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a227;--gold2:#e3c04a;--bg:#0a0a0a;--card:#171717;--line:rgba(255,255,255,.12);--mut:#a1a1aa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:#f4f4f5}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.admin-wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.admin-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.admin-head img{width:150px;border-radius:16px}
+.admin-head h1{font-size:28px;font-weight:900}
+.admin-head p{color:var(--mut);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#000;font-weight:900;padding:11px 24px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-size:15px;transition:.2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.block{width:100%;justify-content:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.stat b{font-size:26px;display:block;color:var(--gold)}
+.stat span{color:var(--mut);font-weight:700;font-size:13px}
+.order{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.order-top b{font-size:17px}
+.pill{background:rgba(201,162,39,.15);border:1px solid rgba(201,162,39,.5);color:var(--gold2);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:800}
+.order ul{margin:10px 18px 0;color:#d4d4d8;font-weight:600;font-size:14.5px}
+.order .meta{color:var(--mut);font-size:13.5px;font-weight:600;margin-top:8px;line-height:1.9}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.order-actions select,.order-actions a{font-family:inherit;font-weight:800;font-size:13.5px;border:2px solid var(--line);background:#0a0a0a;border-radius:11px;padding:8px 13px;color:#fff;text-decoration:none}
+.notice{background:rgba(201,162,39,.08);border:2px dashed var(--gold);border-radius:16px;padding:16px 20px;font-weight:600;color:#d4d4d8;margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:10px 20px;font-weight:800;font-family:inherit;color:#fff;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.panel h3{font-size:19px;font-weight:900;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--mut);font-weight:800;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 14px;font-family:inherit;font-size:14.5px;outline:0;background:#0a0a0a;color:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.mini-table{width:100%;border-collapse:collapse;font-size:14px}
+.mini-table th,.mini-table td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right;vertical-align:middle}
+.mini-table th{color:var(--mut);font-size:12.5px}
+.mini-btn{border:2px solid var(--line);background:#0a0a0a;border-radius:10px;padding:6px 12px;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer;color:#fff}
+.mini-btn.danger{color:#f87171;border-color:rgba(248,113,113,.4)}
+.thumb{width:46px;height:46px;object-fit:cover;border-radius:10px}
+.upload-box{border:2px dashed var(--gold);background:rgba(201,162,39,.06);border-radius:14px;padding:14px;margin-top:10px}
+.upload-box input[type=file]{width:100%;font-family:inherit;font-weight:700;font-size:14px;color:#fff}
+.upload-status{font-size:13.5px;font-weight:800;color:var(--gold2);margin-top:8px;min-height:20px}
+.img-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.img-item{position:relative;width:96px;text-align:center}
+.img-item img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
+.img-item.main img{border-color:var(--gold)}
+.img-item .tag{position:absolute;top:4px;right:4px;background:var(--gold);color:#000;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px}
+.img-item button{margin-top:4px;font-family:inherit;font-size:12px;font-weight:800;border:2px solid var(--line);background:#0a0a0a;border-radius:8px;padding:3px 8px;cursor:pointer;color:#fff}
+.img-item button.danger{color:#f87171}
+.var-row{display:grid;grid-template-columns:1fr 110px 110px 40px;gap:8px;align-items:center;margin-bottom:8px}
+.var-row input{border:2px solid var(--line);border-radius:11px;padding:9px 12px;font-family:inherit;font-size:14px;outline:0;background:#0a0a0a;color:#fff;width:100%}
+.var-row input:focus{border-color:var(--gold)}
+.var-del{width:38px;height:38px;border-radius:10px;border:2px solid rgba(248,113,113,.4);background:#0a0a0a;color:#f87171;font-weight:900;cursor:pointer}
+.cloud-settings{background:rgba(201,162,39,.08);border:2px dashed var(--gold);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;font-weight:600;color:#d4d4d8}
+.cloud-settings input{border:2px solid var(--line);border-radius:10px;padding:8px 11px;font-family:inherit;font-weight:700;min-width:210px;background:#0a0a0a;color:#fff}
+@media(max-width:700px){.var-row{grid-template-columns:1fr 92px 92px 38px}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div id="adminLogin" class="panel" style="max-width:520px;margin:60px auto;text-align:center">
+    <img src="/ao-logo.png" alt="Always Original" style="width:180px;margin:0 auto 10px;border-radius:16px">
+    <h3>تسجيل دخول الأدمن</h3>
+    <p style="color:var(--mut);font-weight:600;font-size:14px;margin-bottom:14px">سجّل دخولك بحساب Firebase بتاعك عشان الأوردرات والمنتجات تتحفظ مركزياً وتظهر من أي جهاز.</p>
+    <form id="loginForm">
+      <div class="field" style="text-align:right"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@alwaysoriginal.store"></div>
+      <div class="field" style="text-align:right"><label>كلمة المرور</label><input id="loginPass" type="password" required autocomplete="current-password"></div>
+      <button class="btn block" type="submit">دخول لوحة التحكم</button>
+      <div id="loginMsg" style="color:#f87171;font-weight:800;font-size:13.5px;margin-top:10px;min-height:20px"></div>
+    </form>
+    <p style="color:var(--mut);font-size:12.5px;font-weight:600;margin-top:8px">لسه ما عندكش حساب؟ اعمله من Firebase Console ← Authentication ← Users ← Add user، وبعدين سجّل دخوله هنا.</p>
+  </div>
+  <div id="adminApp" class="hidden">
+  <div class="admin-head">
+    <img src="/ao-logo.png" alt="Always Original">
+    <div><h1>لوحة تحكم Always Original</h1><p>AO Admin — القاهرة والجيزة • ج.م</p></div>
+    <button class="btn ghost" id="logoutBtn" type="button" style="margin-right:auto">تسجيل الخروج</button>
+    <a class="btn ghost" href="/">العودة للمتجر</a>
+  </div>
+
+  <div class="tabs">
+    <button id="tab-orders" class="on" onclick="showTab('orders')">🧾 الأوردرات</button>
+    <button id="tab-products" onclick="showTab('products')">👟 إدارة المنتجات</button>
+    <button id="tab-cats" onclick="showTab('cats')">🗂️ إدارة الأقسام</button>
+  </div>
+
+  <div id="panel-products" class="hidden">
+    <div class="panel">
+      <h3 id="prodFormTitle">إضافة منتج جديد</h3>
+      <form id="prodForm">
+        <input type="hidden" id="pf-id">
+        <div class="grid2">
+          <div class="field"><label>اسم المنتج *</label><input id="pf-name" required placeholder="مثال: Nike Air Max 90"></div>
+          <div class="field"><label>البراند</label><input id="pf-brand" placeholder="Nike"></div>
+          <div class="field"><label>القسم *</label><select id="pf-cat" required></select></div>
+          <div class="field"><label>اللون / Colorway</label><input id="pf-colorway" placeholder="Black / Black"></div>
+          <div class="field"><label>شارة (Badge)</label><input id="pf-badge" placeholder="الأكثر مبيعاً"></div>
+          <div class="field"><label>مميز في الرئيسية؟</label><select id="pf-featured"><option value="0">لا</option><option value="1">نعم — يظهر في الأكثر طلباً</option></select></div>
+        </div>
+        <div class="upload-box">
+          <label style="font-weight:900">📸 صور المنتج على Cloudinary — تقدر ترفع أكتر من صورة</label>
+          <input type="file" id="pf-file" accept="image/*" multiple style="margin-top:8px">
+          <div class="upload-status" id="uploadStatus">اختار صورة أو أكتر وهتترفع على Cloudinary تلقائياً. أول صورة هي الرئيسية.</div>
+          <div id="pfImages" class="img-grid"></div>
+          <div class="field" style="margin-top:12px;margin-bottom:0"><label>أو الصق رابط صورة (Unsplash / أي رابط)</label><input id="pf-imgurl" placeholder="https://images.unsplash.com/..."></div>
+        </div>
+        <div style="margin-top:14px">
+          <label style="font-weight:900">📏 المقاسات والأسعار — كل مقاس بسعر لوحده</label>
+          <p style="color:var(--mut);font-size:13px;font-weight:600;margin:4px 0 10px">ضيف كل مقاس وسعره. سيب اسم المقاس فاضي لو المنتج من غير مقاسات — سعر أول صف هيبقى سعر المنتج. «قبل الخصم» اختياري (0 = بدون خصم).</p>
+          <div id="pfVariants"></div>
+          <button class="mini-btn" type="button" onclick="addVariantRow()">+ إضافة مقاس</button>
+        </div>
+        <div class="field"><label>الوصف</label><textarea id="pf-desc" rows="2"></textarea></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn" type="submit">حفظ المنتج</button>
+          <button class="btn ghost" type="button" onclick="resetProdForm()">إلغاء / جديد</button>
+          <button class="btn ghost" type="button" onclick="if(confirm('استرجاع المنتجات الافتراضية؟')){AOStore.resetStore();renderAllAdmin()}">استرجاع الافتراضي</button>
+        </div>
+      </form>
+    </div>
+    <div class="panel"><h3>كل المنتجات <span id="prodCount" class="pill"></span></h3><div style="overflow-x:auto"><table class="mini-table"><thead><tr><th>صورة</th><th>المنتج</th><th>القسم</th><th>السعر</th><th>إجراءات</th></tr></thead><tbody id="prodRows"></tbody></table></div></div>
+  </div>
+
+  <div id="panel-cats" class="hidden">
+    <div class="panel">
+      <h3 id="catFormTitle">إضافة قسم جديد</h3>
+      <form id="catForm">
+        <div class="grid2">
+          <div class="field"><label>اسم القسم *</label><input id="cf-name" required placeholder="مثال: Running"></div>
+          <div class="field"><label>أيقونة (إيموجي)</label><input id="cf-icon" placeholder="👟" maxlength="4"></div>
+          <div class="field" style="grid-column:1/-1"><label>وصف قصير</label><input id="cf-desc" placeholder="وصف يظهر تحت اسم القسم في المتجر"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn" type="submit">حفظ القسم</button>
+          <button class="btn ghost" type="button" onclick="resetCatForm()">إلغاء / جديد</button>
+        </div>
+        <p style="color:var(--mut);font-size:13px;font-weight:600;margin-top:10px">لتعديل قسم: عدّله من الجدول تحت وسيتم تعبئة النموذج. حذف القسم لا يحذف منتجاته — هتظهر تحت «بدون قسم» في الإدارة، الأفضل تنقل منتجاته لقسم تاني الأول.</p>
+      </form>
+    </div>
+    <div class="panel"><h3>كل الأقسام <span id="catCount" class="pill"></span></h3><div style="overflow-x:auto"><table class="mini-table"><thead><tr><th>أيقونة</th><th>القسم</th><th>منتجات</th><th>إجراءات</th></tr></thead><tbody id="catRows"></tbody></table></div></div>
+  </div>
+
+  <div id="panel-orders">
+  <div class="stats">
+    <div class="stat"><b id="stCount">0</b><span>إجمالي الأوردرات</span></div>
+    <div class="stat"><b id="stNew">0</b><span>أوردرات جديدة</span></div>
+    <div class="stat"><b id="stRevenue">0 ج.م</b><span>إجمالي المبيعات</span></div>
+    <div class="stat"><b id="stItems">0</b><span>قطع مباعة</span></div>
+  </div>
+
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+    <input id="adminSearch" placeholder="دوّر برقم الطلب أو اسم العميل…" style="flex:1;min-width:220px;border:2px solid var(--line);border-radius:99px;padding:11px 18px;font-family:inherit;font-size:15px;outline:0;background:var(--card);color:#fff">
+    <button class="btn ghost" onclick="exportOrders()">تصدير JSON</button>
+    <button class="btn" onclick="if(confirm('مسح كل الأوردرات؟')){clearAllOrders()}">مسح الكل</button>
+  </div>
+  <div class="notice">الأوردرات هنا بتتسجل تلقائياً لما عميل يطلب من المتجر (زرار واتساب) — وكمان تقدر تضيف أوردر يدوي تحت. لو Firestore مش مفعّل في مشروع alwa-f93ad لسه، البيانات هتتحفظ محلياً على الجهاز ده بس لحد ما تفعّله.</div>
+  <div class="panel">
+    <h3>إضافة أوردر يدوي</h3>
+    <form id="manualOrderForm">
+      <div class="grid2">
+        <div class="field"><label>اسم العميل</label><input id="of-name" placeholder="اسم العميل"></div>
+        <div class="field"><label>رقم التليفون</label><input id="of-phone" placeholder="01xxxxxxxxx"></div>
+        <div class="field"><label>المنتج</label><input id="of-item" placeholder="Nike Air Max 90"></div>
+        <div class="field"><label>المقاس</label><input id="of-size" placeholder="42"></div>
+        <div class="field"><label>السعر (ج.م)</label><input id="of-price" type="number" min="0" step="any" placeholder="6850"></div>
+        <div class="field"><label>المدينة / العنوان</label><input id="of-city" placeholder="القاهرة — العنوان"></div>
+      </div>
+      <button class="btn" type="submit">+ حفظ الأوردر</button>
+    </form>
+  </div>
+  <div id="adminList"></div>
+  </div>
+  </div>
+</div>
+
+
+<div style="border-top:1px solid rgba(255,255,255,.12);margin-top:10px">
+  <div style="max-width:1200px;margin:0 auto;padding:28px 20px 8px;text-align:center">
+    <img src="/omarx-logo.png" alt="OmarX" style="width:150px;max-width:60vw;height:auto;margin:0 auto 10px;border-radius:12px">
+    <p style="font-weight:800;color:#fff;font-size:14px;margin-bottom:4px">Design &amp; Production: <span style="color:#c9a227">OmarX</span></p>
+    <p style="font-weight:600;color:#a1a1aa;font-size:13px;line-height:1.9">Phone: <a href="tel:+201065702869" dir="ltr" style="color:#e3c04a;font-weight:700">01065702869</a></p>
+    <p style="font-weight:600;color:#a1a1aa;font-size:13px;line-height:1.9">Email: <a href="mailto:omarx.company@gmail.com" style="color:#e3c04a;font-weight:700">omarx.company@gmail.com</a></p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="/ao-store.js"></script>
+<script>
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function moneyEGP(n){ return Number(n||0).toLocaleString("en-US") + " ج.م"; }
+  function pImages(p){ if(p && Array.isArray(p.images) && p.images.length) return p.images; return [p && (p.image||p.img) || "/favicon.png"]; }
+  function pVariants(p){ if(p && Array.isArray(p.variants) && p.variants.length) return p.variants; if(p && Array.isArray(p.sizes) && p.sizes.length) return p.sizes.map(function(s){return {name:String(s),price:p.price||0,old:p.oldPrice||p.old||0};}); return [{name:"",price:(p&&p.price)||0,old:(p&&(p.oldPrice||p.old))||0}]; }
+  function priceLabel(p){ const v=pVariants(p); if(v.length>1) return moneyEGP(Math.min.apply(null,v.map(function(x){return x.price||0;})))+" +"; return moneyEGP(p.price||0); }
+
+  function renderAdmin(){
+    const q = (document.getElementById("adminSearch")?.value || "").trim();
+    let orders = AOStore.getOrders();
+    const totalRev = orders.reduce((s,o)=>s+(o.total||0),0);
+    const totalItems = orders.reduce((s,o)=>s+(o.items||[]).reduce((a,i)=>a+(i.qty||1),0),0);
+    document.getElementById("stCount").textContent = orders.length;
+    document.getElementById("stNew").textContent = orders.filter(o=>o.status==="جديد").length;
+    document.getElementById("stRevenue").textContent = moneyEGP(totalRev);
+    document.getElementById("stItems").textContent = totalItems;
+    const filtered = q ? orders.filter(o => (o.no+" "+((o.customer&&o.customer.name)||"")+" "+((o.customer&&o.customer.phone)||"")).includes(q)) : orders;
+    document.getElementById("adminList").innerHTML = filtered.length ? filtered.map(o => `
+      <div class="order">
+        <div class="order-top"><b>طلب <span dir="ltr">${esc(o.no)}</span></b><span class="pill">${esc(o.status||"جديد")}</span><span style="color:var(--mut);font-weight:700;font-size:13px">${new Date(o.date).toLocaleString("ar-EG")}</span></div>
+        <ul>${(o.items||[]).map(i=>`<li>${esc(i.name)}${i.size?` — <b>مقاس: ${esc(i.size)}</b>`:""} × ${i.qty||1} — ${moneyEGP((i.price||0)*(i.qty||1))}</li>`).join("")}</ul>
+        <div class="meta">الشحن: ${moneyEGP(o.ship||0)} • <b style="color:var(--gold2)">الإجمالي: ${moneyEGP(o.total||0)}</b> • الدفع: ${esc(o.payMethod||"عند الاستلام")}<br>
+        العميل: <b>${esc((o.customer&&o.customer.name)||"-")}</b> • جوال: <span dir="ltr">${esc((o.customer&&o.customer.phone)||"-")}</span> • ${esc((o.customer&&o.customer.city)||"")} — ${esc((o.customer&&o.customer.address)||"")}</div>
+        <div class="order-actions">
+          <select onchange="setOrderStatus('${esc(o.no)}', this.value)">
+            ${["جديد","تم التأكيد","تم الشحن","تم التوصيل","ملغي"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+          </select>
+          <a target="_blank" href="https://wa.me/201110141818?text=${encodeURIComponent("طلب "+o.no+" — إجمالي "+(o.total||0)+" ج.م للعميل "+((o.customer&&o.customer.name)||""))}">واتساب العميل</a>
+          <button class="mini-btn danger" onclick="deleteOrder('${esc(o.no)}')">حذف</button>
+        </div>
+      </div>`).join("")
+      : `<div class="order" style="text-align:center;padding:40px"><img src="/ao-logo.png" style="width:140px;margin:0 auto 10px;border-radius:16px"><b style="font-size:18px">لسه مفيش أوردرات</b><p style="color:var(--mut);font-weight:600">لما عميل يطلب من المتجر هيظهر هنا فورًا.</p><a class="btn" href="/" style="margin-top:12px">تجربة طلب من المتجر</a></div>`;
+  }
+  function exportOrders(){
+    const data = JSON.stringify(AOStore.getOrders(), null, 2);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([data], {type:"application/json"}));
+    a.download = "ao-orders.json"; a.click();
+  }
+  function deleteOrder(no){ if(!confirm("حذف الطلب "+no+"؟")) return; AOStore.deleteOrder(no); renderAdmin(); }
+
+  let editingCat = null;
+  function showTab(t){
+    ["orders","products","cats"].forEach(x=>{
+      document.getElementById("panel-"+x).classList.toggle("hidden", x!==t);
+      document.getElementById("tab-"+x).classList.toggle("on", x===t);
+    });
+    if(t==="products") renderProductsAdmin();
+    if(t==="cats") renderCatsAdmin();
+    if(t==="orders") renderAdmin();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function fillCatOptions(sel){
+    const el=document.getElementById("pf-cat");
+    el.innerHTML = AOStore.getCategories().map(c=>`<option ${c.name===sel?"selected":""}>${esc(c.name)}</option>`).join("") + `<option ${sel==="بدون قسم"?"selected":""}>بدون قسم</option>`;
+  }
+  function renderProductsAdmin(){
+    const list=AOStore.getProducts();
+    document.getElementById("prodCount").textContent=list.length+" منتج";
+    document.getElementById("prodRows").innerHTML=list.map(p=>`<tr>
+      <td><img class="thumb" src="${esc(pImages(p)[0])}" onerror="this.src='/favicon.png'"></td>
+      <td><b>${esc(p.name)}</b><br><span style="color:var(--mut);font-size:12px">${esc(p.brand||"")} • ${esc(p.badge||"")}</span></td>
+      <td>${esc(p.category||p.cat||"")}</td><td><b>${priceLabel(p)}</b>${pImages(p).length>1?`<br><span style="color:var(--mut);font-size:12px">📸 ${pImages(p).length} صور</span>`:""}${pVariants(p).length>1?`<br><span style="color:var(--mut);font-size:12px">${pVariants(p).length} مقاسات</span>`:""}</td>
+      <td style="white-space:nowrap"><button class="mini-btn" onclick="editProduct('${esc(String(p.id))}')">تعديل</button> <button class="mini-btn danger" onclick="deleteProduct('${esc(String(p.id))}')">حذف</button></td></tr>`).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--mut)">لا توجد منتجات</td></tr>`;
+    fillCatOptions(document.getElementById("pf-cat").value);
+  }
+  function resetProdForm(){ document.getElementById("prodForm").reset(); document.getElementById("pf-id").value=""; uploadedImages=[]; pendingUpload=null; renderPfImages(); document.getElementById("pfVariants").innerHTML=""; addVariantRow(); document.getElementById("prodFormTitle").textContent="إضافة منتج جديد"; fillCatOptions(""); }
+  // ---------- Cloudinary upload ----------
+  const CLOUD_NAME = "od5gqwy7";
+  const CLOUD_PRESET = "mira_baby_products";
+  const CLOUD_ENDPOINT = "https://api.cloudinary.com/v1_1/" + CLOUD_NAME + "/image/upload";
+  const pfFile = document.getElementById("pf-file");
+  const pfImagesBox = document.getElementById("pfImages");
+  const uploadStatus = document.getElementById("uploadStatus");
+  let pendingUpload = null;
+  let uploadedImages = [];
+  function setUploadStatus(msg){ uploadStatus.textContent = msg; }
+  async function uploadToCloudinary(file){
+    const preset = CLOUD_PRESET;
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("upload_preset", preset);
+    fd.append("folder", "ao-sneakers/products");
+    const res = await fetch(CLOUD_ENDPOINT, { method:"POST", body:fd });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || !data.secure_url){
+      const msg = (data && data.error && data.error.message) || ("Cloudinary ردّ بـ HTTP " + res.status);
+      throw new Error(msg + " — تأكد إن الـ preset نوعه Unsigned واسمه مظبوط.");
+    }
+    return data.secure_url;
+  }
+  function renderPfImages(){
+    pfImagesBox.innerHTML = uploadedImages.map((url, i) => `<div class="img-item ${i===0?'main':''}">
+      ${i===0?`<span class="tag">رئيسية</span>`:""}
+      <img src="${esc(url)}" alt="">
+      <div><button type="button" onclick="movePfImage(${i},-1)" ${i===0?"disabled":""}>⬆ رئيسية</button> <button type="button" class="danger" onclick="removePfImage(${i})">حذف</button></div>
+    </div>`).join("");
+  }
+  function movePfImage(i, dir){
+    const j = i + dir; if(j < 0 || j >= uploadedImages.length) return;
+    const t = uploadedImages[i]; uploadedImages[i] = uploadedImages[j]; uploadedImages[j] = t;
+    renderPfImages();
+  }
+  function removePfImage(i){ uploadedImages.splice(i, 1); renderPfImages(); }
+  // ---------- Size variants ----------
+  function addVariantRow(v){
+    const box = document.getElementById("pfVariants");
+    const row = document.createElement("div");
+    row.className = "var-row";
+    row.innerHTML = `<input class="v-name" placeholder="مثال: 42" value="${esc((v && v.name) || "")}">
+      <input class="v-price" type="number" min="0" step="any" placeholder="السعر *" value="${v && v.price != null ? v.price : ""}">
+      <input class="v-old" type="number" min="0" step="any" placeholder="قبل الخصم" value="${v && v.old ? v.old : ""}">
+      <button type="button" class="var-del" title="حذف المقاس" onclick="this.parentElement.remove()">×</button>`;
+    box.appendChild(row);
+    return row;
+  }
+  function collectVariants(){
+    return [...document.querySelectorAll("#pfVariants .var-row")].map(r => ({
+      name: r.querySelector(".v-name").value.trim(),
+      price: Number(r.querySelector(".v-price").value || 0),
+      old: Number(r.querySelector(".v-old").value || 0),
+    })).filter(v => v.name !== "" || v.price > 0);
+  }
+  pfFile.addEventListener("change", async () => {
+    const files = pfFile.files ? [...pfFile.files] : [];
+    if(!files.length) return;
+    setUploadStatus(`جاري رفع ${files.length} صورة على Cloudinary… ⏳`);
+    pendingUpload = (async () => {
+      for(const file of files){
+        try { const url = await uploadToCloudinary(file); uploadedImages.push(url); renderPfImages(); }
+        catch(err){ setUploadStatus("حصلت مشكلة في رفع صورة: " + err.message); }
+      }
+      setUploadStatus(uploadedImages.length ? `اترفعت ${uploadedImages.length} صورة ✓ — تقدر تضيف أكتر أو تحذف، وكمّل البيانات واحفظ.` : "ما اترفعش أي صورة — جرّب تاني.");
+    })();
+    pendingUpload.catch(() => {});
+    pfFile.value = "";
+  });
+  function editProduct(id){
+    const p=AOStore.getProducts().find(x=>String(x.id)===String(id)); if(!p) return;
+    document.getElementById("pf-id").value=p.id; document.getElementById("pf-name").value=p.name||"";
+    document.getElementById("pf-brand").value=p.brand||"";
+    document.getElementById("pf-colorway").value=p.colorway||"";
+    document.getElementById("pf-badge").value=p.badge||"";
+    document.getElementById("pf-featured").value=p.featured?"1":"0";
+    fillCatOptions(p.category||p.cat);
+    uploadedImages = pImages(p).slice();
+    renderPfImages();
+    setUploadStatus("تقدر تضيف صور زيادة أو تحذف أو تغيّر الصورة الرئيسية.");
+    const vbox = document.getElementById("pfVariants"); vbox.innerHTML = "";
+    pVariants(p).forEach(v => addVariantRow(v));
+    if(!vbox.children.length) addVariantRow();
+    document.getElementById("pf-desc").value=p.desc||"";
+    document.getElementById("prodFormTitle").textContent="تعديل: "+p.name; window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function deleteProduct(id){ if(!confirm("حذف المنتج نهائيًا؟")) return; AOStore.setProducts(AOStore.getProducts().filter(x=>String(x.id)!==String(id))); renderProductsAdmin(); alert("تم حذف المنتج — حدّث المتجر لترى النتيجة"); }
+  function renderCatsAdmin(){
+    const cats=AOStore.getCategories(), prods=AOStore.getProducts();
+    document.getElementById("catCount").textContent=cats.length+" قسم";
+    document.getElementById("catRows").innerHTML=cats.map((c,i)=>`<tr><td style="font-size:22px">${esc(c.icon||"👟")}</td><td><b>${esc(c.name)}</b><br><span style="color:var(--mut);font-size:12px">${esc(c.desc||"")}</span></td><td>${prods.filter(p=>(p.category||p.cat)===c.name).length}</td><td style="white-space:nowrap"><button class="mini-btn" onclick="editCategory(${i})">تعديل</button> <button class="mini-btn danger" onclick="deleteCategory(${i})">حذف</button></td></tr>`).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--mut)">لا توجد أقسام</td></tr>`;
+  }
+  function resetCatForm(){ document.getElementById("catForm").reset(); editingCat=null; document.getElementById("catFormTitle").textContent="إضافة قسم جديد"; }
+  function editCategory(i){ const c=AOStore.getCategories()[i]; if(!c) return; editingCat=i; document.getElementById("cf-name").value=c.name||""; document.getElementById("cf-icon").value=c.icon||""; document.getElementById("cf-desc").value=c.desc||""; document.getElementById("catFormTitle").textContent="تعديل: "+c.name; window.scrollTo({top:0,behavior:"smooth"}); }
+  function deleteCategory(i){ const cats=AOStore.getCategories(); if(!confirm("حذف قسم «"+cats[i].name+"»؟ منتجاته ستصبح بدون قسم.")) return; cats.splice(i,1); AOStore.setCategories(cats); resetCatForm(); renderCatsAdmin(); renderProductsAdmin(); }
+  function renderAllAdmin(){ renderAdmin(); renderProductsAdmin(); renderCatsAdmin(); }
+  document.getElementById("prodForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    if(pendingUpload){
+      setUploadStatus("استنى الرفع يخلص الأول… ⏳");
+      try { await pendingUpload; } catch(err){ alert("الصورة لسه ما اترفعتش: " + err.message); return; }
+    }
+    const idVal=document.getElementById("pf-id").value;
+    const existing = idVal ? AOStore.getProducts().find(p=>String(p.id)===String(idVal)) : null;
+    let variants = collectVariants();
+    if(!variants.length) variants = [{ name:"", price:Number((existing && existing.price) || 0), old:Number((existing && (existing.oldPrice||existing.old)) || 0) }];
+    const first = variants[0];
+    const basePrice = +first.price || 0, baseOld = +first.old || 0;
+    if(basePrice <= 0){ alert("اكتب سعر المقاس الأول على الأقل (أو سعر المنتج لو مفيش مقاسات)."); return; }
+    const urlInput = document.getElementById("pf-imgurl").value.trim();
+    if(urlInput && uploadedImages.indexOf(urlInput) < 0) uploadedImages.unshift(urlInput);
+    const images = uploadedImages.length ? uploadedImages.slice() : [(existing && pImages(existing)[0]) || "/favicon.png"];
+    const sizes = variants.map(v=>v.name).filter(Boolean).map(function(s){ const n=Number(s); return isNaN(n)?s:n; });
+    const data={ name:document.getElementById("pf-name").value.trim(), brand:document.getElementById("pf-brand").value.trim(),
+      category:document.getElementById("pf-cat").value, cat:document.getElementById("pf-cat").value,
+      colorway:document.getElementById("pf-colorway").value.trim(),
+      badge:document.getElementById("pf-badge").value.trim(),
+      featured:document.getElementById("pf-featured").value==="1"?1:0,
+      price:basePrice, oldPrice:baseOld, old:baseOld,
+      image:images[0], img:images[0], images,
+      variants:variants.map(function(v){ return {name:v.name, price:v.price, old:v.old}; }),
+      sizes:sizes.length?sizes:[],
+      desc:document.getElementById("pf-desc").value.trim() };
+    let list=AOStore.getProducts();
+    if(idVal){ list=list.map(p=>String(p.id)===String(idVal)?Object.assign({},p,data):p); }
+    else { const nid=list.length?Math.max.apply(null,list.map(function(p){return +p.id||0;}))+1:1; list.unshift(Object.assign({id:nid},data)); }
+    AOStore.setProducts(list); pendingUpload=null; uploadedImages=[]; renderPfImages(); setUploadStatus("اختار صورة أو أكتر وهتترفع على Cloudinary تلقائياً. أول صورة هي الرئيسية."); resetProdForm(); renderProductsAdmin(); alert("تم حفظ المنتج ✓ حدّث صفحة المتجر لترى التغيير");
+  });
+  document.getElementById("catForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const data={ name:document.getElementById("cf-name").value.trim(), icon:document.getElementById("cf-icon").value.trim()||"👟", desc:document.getElementById("cf-desc").value.trim() };
+    let cats=AOStore.getCategories();
+    if(editingCat!==null){ const old=cats[editingCat].name; cats[editingCat]=data;
+      if(old!==data.name){ AOStore.setProducts(AOStore.getProducts().map(p=>((p.category||p.cat)===old)?Object.assign({},p,{category:data.name,cat:data.name}):p)); } }
+    else cats.push(data);
+    AOStore.setCategories(cats); resetCatForm(); renderCatsAdmin(); renderProductsAdmin(); alert("تم حفظ القسم ✓ حدّث صفحة المتجر لترى التغيير");
+  });
+  document.getElementById("manualOrderForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const name=document.getElementById("of-name").value.trim(), phone=document.getElementById("of-phone").value.trim();
+    const item=document.getElementById("of-item").value.trim(), size=document.getElementById("of-size").value.trim();
+    const price=Number(document.getElementById("of-price").value||0), city=document.getElementById("of-city").value.trim();
+    if(!item && !name){ alert("اكتب اسم العميل أو المنتج على الأقل."); return; }
+    AOStore.saveOrder({ no:"AO-"+Date.now().toString().slice(-6), date:new Date().toISOString(), status:"جديد",
+      items:[{name:item||"طلب يدوي", size:size, qty:1, price:price}],
+      ship:0, total:price, payMethod:"عند الاستلام",
+      customer:{name:name, phone:phone, city:city, address:""} });
+    e.target.reset(); renderAdmin(); alert("تم حفظ الأوردر ✓");
+  });
+
+  document.getElementById("adminSearch").addEventListener("input", renderAdmin);
+  addVariantRow();
+  document.getElementById("logoutBtn").addEventListener("click", function(){ AOStore.signOut().catch(function(){}); });
+  window.onAdminAuthChange = function(user){
+    const login = document.getElementById("adminLogin"), app = document.getElementById("adminApp");
+    if(user){
+      login.classList.add("hidden"); app.classList.remove("hidden");
+      renderAdmin(); renderProductsAdmin(); renderCatsAdmin();
+    } else {
+      login.classList.remove("hidden"); app.classList.add("hidden");
+    }
+  };
+  document.getElementById("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = document.getElementById("loginMsg");
+    const email = document.getElementById("loginEmail").value.trim();
+    const pass = document.getElementById("loginPass").value;
+    msg.textContent = "جاري تسجيل الدخول…";
+    try { await AOStore.signIn(email, pass); msg.textContent = ""; }
+    catch(err){ msg.textContent = "تعذّر الدخول: " + (err.message || err.code || err); }
+  });
+  setTimeout(() => {
+    if(window.AO_ADMIN_USER) return;
+    if(document.getElementById("adminLogin").classList.contains("hidden") === false && typeof firebase === "undefined"){
+      document.getElementById("adminLogin").classList.add("hidden");
+      document.getElementById("adminApp").classList.remove("hidden");
+      renderAdmin(); renderProductsAdmin(); renderCatsAdmin();
+    }
+  }, 4000);
+  renderAdmin(); renderProductsAdmin(); renderCatsAdmin();
+</script>
+</body>
+</html>
