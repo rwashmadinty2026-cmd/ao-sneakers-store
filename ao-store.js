@@ -277,7 +277,7 @@ function createAdminUser(email, password){
 
 /* ---------- Web Push (FCM) — إشعارات حتى لو الموقع مقفول ---------- */
 // ⚠️ املأ مفتاح VAPID من Firebase Console ← Project settings ← Cloud Messaging ← Web Push certificates ← Generate key pair
-var VAPID_KEY = "";
+var VAPID_KEY = "BNk-2CQW-LhEw83u_kOazwOrZtj3uQJG0GSsuY5xXjbkSXIXTeQuZSW6o-x_zcgmwiJqXO6qRb7PsbiT-ARRMqk";
 function savePushToken(token){
   try{ localStorage.setItem("ao_push_token", token); }catch(e){}
   if(fbDb && token){
