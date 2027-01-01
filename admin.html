@@ -167,21 +167,7 @@ a{color:inherit;text-decoration:none}
     <button class="btn ghost" onclick="exportOrders()">تصدير JSON</button>
     <button class="btn" onclick="if(confirm('مسح كل الأوردرات؟')){clearAllOrders()}">مسح الكل</button>
   </div>
-  <div class="notice">الأوردرات هنا بتتسجل تلقائياً لما عميل يأكّد طلب من المتجر بعد ملء بياناته — وكمان تقدر تضيف أوردر يدوي تحت. البيانات متزامنة مركزياً في Firebase (مشروع alwa-f93ad) وتظهر من أي جهاز بعد تسجيل دخول الأدمن.</div>
-  <div class="panel">
-    <h3>إضافة أوردر يدوي</h3>
-    <form id="manualOrderForm">
-      <div class="grid2">
-        <div class="field"><label>اسم العميل</label><input id="of-name" placeholder="اسم العميل"></div>
-        <div class="field"><label>رقم التليفون</label><input id="of-phone" placeholder="01xxxxxxxxx"></div>
-        <div class="field"><label>المنتج</label><input id="of-item" placeholder="Nike Air Max 90"></div>
-        <div class="field"><label>المقاس</label><input id="of-size" placeholder="42"></div>
-        <div class="field"><label>السعر (ج.م)</label><input id="of-price" type="number" min="0" step="any" placeholder="6850"></div>
-        <div class="field"><label>المدينة / العنوان</label><input id="of-city" placeholder="القاهرة — العنوان"></div>
-      </div>
-      <button class="btn" type="submit">+ حفظ الأوردر</button>
-    </form>
-  </div>
+  <div class="notice">الأوردرات هنا بتتسجل تلقائياً لما عميل يأكّد طلب من المتجر بعد ملء بياناته. البيانات متزامنة مركزياً في Firebase (مشروع alwa-f93ad) وتظهر من أي جهاز بعد تسجيل دخول الأدمن.</div>
   <div id="adminList"></div>
   </div>
   </div>
@@ -406,19 +392,6 @@ a{color:inherit;text-decoration:none}
     else cats.push(data);
     AOStore.setCategories(cats); resetCatForm(); renderCatsAdmin(); renderProductsAdmin(); alert("تم حفظ القسم ✓ حدّث صفحة المتجر لترى التغيير");
   });
-  document.getElementById("manualOrderForm").addEventListener("submit", e=>{
-    e.preventDefault();
-    const name=document.getElementById("of-name").value.trim(), phone=document.getElementById("of-phone").value.trim();
-    const item=document.getElementById("of-item").value.trim(), size=document.getElementById("of-size").value.trim();
-    const price=Number(document.getElementById("of-price").value||0), city=document.getElementById("of-city").value.trim();
-    if(!item && !name){ alert("اكتب اسم العميل أو المنتج على الأقل."); return; }
-    AOStore.saveOrder({ no:"AO-"+Date.now().toString().slice(-6), date:new Date().toISOString(), status:"جديد",
-      items:[{name:item||"طلب يدوي", size:size, qty:1, price:price}],
-      ship:0, total:price, payMethod:"عند الاستلام",
-      customer:{name:name, phone:phone, city:city, address:""} });
-    e.target.reset(); renderAdmin(); alert("تم حفظ الأوردر ✓");
-  });
-
   document.getElementById("adminSearch").addEventListener("input", renderAdmin);
   addVariantRow();
   document.getElementById("logoutBtn").addEventListener("click", function(){ AOStore.signOut().catch(function(){}); });
