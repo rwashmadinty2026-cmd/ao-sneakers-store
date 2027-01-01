@@ -89,12 +89,21 @@ function refreshStoreUI(){
   if(typeof window.renderCatsAdmin === "function") window.renderCatsAdmin();
 }
 
+var ordersFirstSnap = true;
 function subscribeOrders(){
   if(!fbDb || window._aoOrdersUnsub) return;
   try{
     window._aoOrdersUnsub = fbDb.collection("orders").onSnapshot(function(snap){
+      var wasFirst = ordersFirstSnap; ordersFirstSnap = false;
       ORDERS_CACHE = snap.docs.map(function(d){ return d.data(); }).sort(function(a, b){ return new Date(b.date || 0) - new Date(a.date || 0); });
       try{ localStorage.setItem("ao_orders", JSON.stringify(ORDERS_CACHE)); }catch(e){}
+      if(!wasFirst){
+        snap.docChanges().forEach(function(ch){
+          if(ch.type === "added"){
+            try{ window.dispatchEvent(new CustomEvent("ao:new-order", { detail: ch.doc.data() })); }catch(e){}
+          }
+        });
+      }
       if(typeof window.renderAdmin === "function") window.renderAdmin();
     }, function(err){ console.warn("Firebase orders:", err); });
   }catch(e){ console.warn("Firebase orders:", e); }
@@ -211,10 +220,46 @@ function recordOrder(product, size){
     ship: 0,
     total: price,
     payMethod: "عند الاستلام",
-    customer: { name: "", phone: "", city: "القاهرة والجيزة", address: "" }
+    customer: { name: "", phone: "", city: "جميع المحافظات", address: "" }
   };
   saveOrder(o);
   return o;
+}
+
+function createAdminViaREST(email, password){
+  return fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + FIREBASE_CONFIG.apiKey, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      if(!r.ok){ var err = new Error((d && d.error && d.error.message) || "Firebase رفض إنشاء الحساب"); err.code = (d && d.error && d.error.message) || ""; throw err; }
+      return { uid: d.localId, email: email };
+    });
+  });
+}
+function createAdminUser(email, password){
+  if(typeof firebase === "undefined" || !fbAuth) return Promise.reject(new Error("Firebase Auth غير مهيأ بعد — اتأكد إن النت شغال وإن Email/Password مفعّل"));
+  var secondary = null;
+  function cleanup(){ try{ if(secondary){ var p = secondary.delete(); if(p && p.catch) p.catch(function(){}); } }catch(e){} }
+  try{
+    secondary = firebase.initializeApp(FIREBASE_CONFIG, "ao-admin-create-" + Date.now());
+    var auth2 = secondary.auth();
+    return auth2.createUserWithEmailAndPassword(email, password).then(function(cred){
+      var uid = cred && cred.user ? cred.user.uid : "";
+      return auth2.signOut().catch(function(){}).then(function(){
+        cleanup();
+        if(fbDb && uid){
+          fbDb.collection("admins").doc(String(uid)).set({ email: email, createdAt: new Date().toISOString(), createdBy: (fbUser && fbUser.email) || "" }).catch(function(){});
+        }
+        return { uid: uid, email: email };
+      });
+    }).catch(function(err){
+      cleanup();
+      return createAdminViaREST(email, password).catch(function(){ throw err; });
+    });
+  }catch(e){
+    return createAdminViaREST(email, password);
+  }
 }
 
 window.AOStore = {
@@ -243,6 +288,7 @@ window.AOStore = {
   isAdmin: function(){ return !!fbUser; },
   signIn: function(e, p){ return fbAuth ? fbAuth.signInWithEmailAndPassword(e, p) : Promise.reject(new Error("Firebase Auth غير مهيأ بعد")); },
   signOut: function(){ return fbAuth ? fbAuth.signOut() : Promise.resolve(); },
+  createAdminUser: createAdminUser,
   firebaseConfig: FIREBASE_CONFIG
 };
 window.getOrders = getOrders;

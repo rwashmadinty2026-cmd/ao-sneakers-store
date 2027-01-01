@@ -67,6 +67,10 @@ a{color:inherit;text-decoration:none}
 .var-del{width:38px;height:38px;border-radius:10px;border:2px solid rgba(248,113,113,.4);background:#0a0a0a;color:#f87171;font-weight:900;cursor:pointer}
 .cloud-settings{background:rgba(201,162,39,.08);border:2px dashed var(--gold);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;font-weight:600;color:#d4d4d8}
 .cloud-settings input{border:2px solid var(--line);border-radius:10px;padding:8px 11px;font-family:inherit;font-weight:700;min-width:210px;background:#0a0a0a;color:#fff}
+.order-toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:999;background:#171717;border:2px solid var(--gold);border-radius:16px;padding:14px 20px;box-shadow:0 18px 50px rgba(0,0,0,.6);cursor:pointer;max-width:min(92vw,480px);text-align:center}
+.order-toast b{color:var(--gold2)}
+.order-toast p{color:var(--mut);font-weight:600;font-size:13.5px;margin-top:2px}
+.settings-note{color:var(--mut);font-size:13px;font-weight:600;margin-top:8px;line-height:1.8}
 @media(max-width:700px){.var-row{grid-template-columns:1fr 92px 92px 38px}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -82,12 +86,13 @@ a{color:inherit;text-decoration:none}
       <button class="btn block" type="submit">دخول لوحة التحكم</button>
       <div id="loginMsg" style="color:#f87171;font-weight:800;font-size:13.5px;margin-top:10px;min-height:20px"></div>
     </form>
-    <p style="color:var(--mut);font-size:12.5px;font-weight:600;margin-top:8px">لسه ما عندكش حساب؟ اعمله من Firebase Console ← Authentication ← Users ← Add user، وبعدين سجّل دخوله هنا.</p>
+    <p style="color:var(--mut);font-size:12.5px;font-weight:600;margin-top:8px">لسه ما عندكش حساب؟ سجّل دخول بحساب موجود وبعدين ضيف حسابات أدمن جديدة من تبويب «الإعدادات» جوه لوحة التحكم، أو اعمله من Firebase Console ← Authentication ← Users ← Add user.</p>
   </div>
   <div id="adminApp" class="hidden">
+  <div id="orderToast" class="order-toast hidden" onclick="this.classList.add('hidden');showTab('orders')"><b id="orderToastTitle">🧾 أوردر جديد!</b><p id="orderToastBody"></p></div>
   <div class="admin-head">
     <img src="/ao-logo.png" alt="Always Original">
-    <div><h1>لوحة تحكم Always Original</h1><p>AO Admin — القاهرة والجيزة • ج.م</p></div>
+    <div><h1>لوحة تحكم Always Original</h1><p>AO Admin — توصيل جميع المحافظات • ج.م</p></div>
     <button class="btn ghost" id="logoutBtn" type="button" style="margin-right:auto">تسجيل الخروج</button>
     <a class="btn ghost" href="/">العودة للمتجر</a>
   </div>
@@ -96,6 +101,7 @@ a{color:inherit;text-decoration:none}
     <button id="tab-orders" class="on" onclick="showTab('orders')">🧾 الأوردرات</button>
     <button id="tab-products" onclick="showTab('products')">👟 إدارة المنتجات</button>
     <button id="tab-cats" onclick="showTab('cats')">🗂️ إدارة الأقسام</button>
+    <button id="tab-settings" onclick="showTab('settings')">⚙️ الإعدادات</button>
   </div>
 
   <div id="panel-products" class="hidden">
@@ -154,6 +160,30 @@ a{color:inherit;text-decoration:none}
     <div class="panel"><h3>كل الأقسام <span id="catCount" class="pill"></span></h3><div style="overflow-x:auto"><table class="mini-table"><thead><tr><th>أيقونة</th><th>القسم</th><th>منتجات</th><th>إجراءات</th></tr></thead><tbody id="catRows"></tbody></table></div></div>
   </div>
 
+  <div id="panel-settings" class="hidden">
+    <div class="panel">
+      <h3>🔔 إشعارات الأوردرات الجديدة</h3>
+      <p class="settings-note" style="margin-top:0">لما ييجي أوردر جديد من المتجر هيجيلك تنبيه صوتي وبانر هنا في لوحة التحكم، ولو فعّلت إشعارات المتصفح هيجيلك نوتفيكيشن على الجهاز حتى لو صفحة الأدمن مش في المقدمة.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <button class="btn notif-enable-btn" type="button">🔔 فعّل إشعارات المتصفح</button>
+        <span id="notifStatus" style="color:var(--mut);font-weight:700;font-size:13.5px"></span>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>👤 إضافة حساب أدمن جديد</h3>
+      <p class="settings-note" style="margin-top:0">أنت مسجل دخولك حاليًا بـ: <b id="currentAdminEmail" dir="ltr" style="color:var(--gold2)">—</b><br>الحساب الجديد بيتنشأ في Firebase Authentication (Email/Password) وهيقدر يسجل دخول من صفحة الدخول بالإيميل والباسورد دول. إنت هتفضل مسجل دخولك عادي ومش هتطلع من الجلسة.</p>
+      <form id="addAdminForm">
+        <div class="grid2">
+          <div class="field"><label>البريد الإلكتروني للأدمن الجديد *</label><input id="na-email" type="email" required autocomplete="off" dir="ltr" style="text-align:left" placeholder="admin2@alwaysoriginal.store"></div>
+          <div class="field"><label>كلمة المرور * (6 حروف على الأقل)</label><input id="na-pass" type="password" required autocomplete="new-password" dir="ltr" style="text-align:left"></div>
+          <div class="field"><label>تأكيد كلمة المرور *</label><input id="na-pass2" type="password" required autocomplete="new-password" dir="ltr" style="text-align:left"></div>
+        </div>
+        <button class="btn" type="submit">+ إنشاء حساب الأدمن</button>
+        <div id="addAdminMsg" style="font-weight:800;font-size:13.5px;margin-top:10px;min-height:20px"></div>
+      </form>
+    </div>
+  </div>
+
   <div id="panel-orders">
   <div class="stats">
     <div class="stat"><b id="stCount">0</b><span>إجمالي الأوردرات</span></div>
@@ -164,6 +194,7 @@ a{color:inherit;text-decoration:none}
 
   <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
     <input id="adminSearch" placeholder="دوّر برقم الطلب أو اسم العميل…" style="flex:1;min-width:220px;border:2px solid var(--line);border-radius:99px;padding:11px 18px;font-family:inherit;font-size:15px;outline:0;background:var(--card);color:#fff">
+    <button class="btn ghost notif-enable-btn" type="button">🔔 فعّل الإشعارات</button>
     <button class="btn ghost" onclick="exportOrders()">تصدير JSON</button>
     <button class="btn" onclick="if(confirm('مسح كل الأوردرات؟')){clearAllOrders()}">مسح الكل</button>
   </div>
@@ -202,6 +233,9 @@ a{color:inherit;text-decoration:none}
     document.getElementById("stNew").textContent = orders.filter(o=>o.status==="جديد").length;
     document.getElementById("stRevenue").textContent = moneyEGP(totalRev);
     document.getElementById("stItems").textContent = totalItems;
+    const newCount = orders.filter(o=>o.status==="جديد").length;
+    document.title = newCount ? ("(" + newCount + " جديد) AO Admin — لوحة تحكم Always Original") : "AO Admin — لوحة تحكم Always Original";
+    orders.forEach(o=>{ if(o.no) knownOrderNos.add(o.no); });
     const filtered = q ? orders.filter(o => (o.no+" "+((o.customer&&o.customer.name)||"")+" "+((o.customer&&o.customer.phone)||"")).includes(q)) : orders;
     document.getElementById("adminList").innerHTML = filtered.length ? filtered.map(o => `
       <div class="order">
@@ -219,6 +253,82 @@ a{color:inherit;text-decoration:none}
       </div>`).join("")
       : `<div class="order" style="text-align:center;padding:40px"><img src="/ao-logo.png" style="width:140px;margin:0 auto 10px;border-radius:16px"><b style="font-size:18px">لسه مفيش أوردرات</b><p style="color:var(--mut);font-weight:600">لما عميل يطلب من المتجر هيظهر هنا فورًا.</p><a class="btn" href="/" style="margin-top:12px">تجربة طلب من المتجر</a></div>`;
   }
+  // ---------- New order notifications ----------
+  const knownOrderNos = new Set();
+  function playOrderBeep(){
+    try{
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if(!Ctx) throw new Error("no audio");
+      const ctx = playOrderBeep._ctx || (playOrderBeep._ctx = new Ctx());
+      if(ctx.state === "suspended") ctx.resume();
+      [880, 1318].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = freq;
+        const t = ctx.currentTime + i * 0.16;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.22, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.3);
+      });
+    }catch(e){
+      try{ const a = new Audio("/thank-you.mp3"); a.volume = 0.5; a.play().catch(()=>{}); }catch(_){}
+    }
+  }
+  function notifyNewOrder(o){
+    if(!o || !o.no || knownOrderNos.has(o.no)) return;
+    knownOrderNos.add(o.no);
+    const cust = (o.customer && o.customer.name) || "عميل جديد";
+    const item = ((o.items && o.items[0] && o.items[0].name) || "منتج AO");
+    const total = moneyEGP(o.total || 0);
+    document.getElementById("orderToastTitle").textContent = "🧾 أوردر جديد " + o.no;
+    document.getElementById("orderToastBody").textContent = cust + " • " + item + " • " + total;
+    const toast = document.getElementById("orderToast");
+    toast.classList.remove("hidden");
+    clearTimeout(notifyNewOrder._t);
+    notifyNewOrder._t = setTimeout(()=>toast.classList.add("hidden"), 10000);
+    playOrderBeep();
+    if("Notification" in window && Notification.permission === "granted"){
+      try{ new Notification("🧾 أوردر جديد " + o.no + " — AO", { body: cust + " • " + item + " • " + total, icon: "/favicon.png", tag: "ao-order-" + o.no }); }catch(e){}
+    }
+    renderAdmin();
+  }
+  function refreshNotifUI(){
+    const statusEl = document.getElementById("notifStatus");
+    document.querySelectorAll(".notif-enable-btn").forEach(b=>{
+      if(!("Notification" in window)){ b.style.display = "none"; return; }
+      if(Notification.permission === "granted"){ b.textContent = "🔔 الإشعارات مفعّلة ✓"; }
+      else if(Notification.permission === "denied"){ b.textContent = "🔕 الإشعارات محظورة من المتصفح"; }
+      else { b.textContent = b.closest(".panel") ? "🔔 فعّل إشعارات المتصفح" : "🔔 فعّل الإشعارات"; }
+    });
+    if(statusEl){
+      if(!("Notification" in window)) statusEl.textContent = "المتصفح ده ما بيدعمش الإشعارات — البانر والصوت هنا في الصفحة هيشتغلوا عادي.";
+      else if(Notification.permission === "granted") statusEl.textContent = "✅ إشعارات المتصفح مفعّلة — هيجيلك نوتفيكيشن لما ييجي أوردر جديد.";
+      else if(Notification.permission === "denied") statusEl.textContent = "🚫 الإشعارات محظورة — فعّلها من إعدادات المتصفح لموقع always-original.vercel.app وبعدين ارجع دوس الزرار تاني.";
+      else statusEl.textContent = "لسه ما فعّلتش إشعارات المتصفح — دوس الزرار وهيجيلك طلب إذن من المتصفح.";
+    }
+  }
+  async function enableNotifications(){
+    if(!("Notification" in window)){ refreshNotifUI(); return; }
+    if(Notification.permission === "granted"){ refreshNotifUI(); return; }
+    if(Notification.permission === "denied"){ refreshNotifUI(); alert("الإشعارات محظورة من المتصفح للموقع ده — فعّلها من إعدادات المتصفح وبعدين ارجع دوس الزرار تاني."); return; }
+    const perm = await Notification.requestPermission();
+    refreshNotifUI();
+    if(perm === "granted"){
+      try{ new Notification("AO Admin 🔔", { body: "تمام، الإشعارات شغالة — هيجيلك تنبيه هنا لما ييجي أوردر جديد 🧾", icon: "/favicon.png", tag: "ao-notif-test" }); }catch(e){}
+    }
+  }
+  window.addEventListener("ao:new-order", e => notifyNewOrder(e.detail));
+  window.addEventListener("storage", e => {
+    if(e.key !== "ao_orders" || !e.newValue) return;
+    try{
+      const list = JSON.parse(e.newValue);
+      (Array.isArray(list) ? list : []).forEach(o => notifyNewOrder(o));
+    }catch(err){}
+  });
+  document.querySelectorAll(".notif-enable-btn").forEach(b => b.addEventListener("click", enableNotifications));
+  refreshNotifUI();
+
   function exportOrders(){
     const data = JSON.stringify(AOStore.getOrders(), null, 2);
     const a = document.createElement("a");
@@ -229,13 +339,14 @@ a{color:inherit;text-decoration:none}
 
   let editingCat = null;
   function showTab(t){
-    ["orders","products","cats"].forEach(x=>{
+    ["orders","products","cats","settings"].forEach(x=>{
       document.getElementById("panel-"+x).classList.toggle("hidden", x!==t);
       document.getElementById("tab-"+x).classList.toggle("on", x===t);
     });
     if(t==="products") renderProductsAdmin();
     if(t==="cats") renderCatsAdmin();
     if(t==="orders") renderAdmin();
+    if(t==="settings"){ refreshNotifUI(); const ce=document.getElementById("currentAdminEmail"); if(ce) ce.textContent=(window.AO_ADMIN_USER&&window.AO_ADMIN_USER.email)||"—"; }
     window.scrollTo({top:0,behavior:"smooth"});
   }
   function fillCatOptions(sel){
@@ -393,11 +504,38 @@ a{color:inherit;text-decoration:none}
   });
   document.getElementById("adminSearch").addEventListener("input", renderAdmin);
   addVariantRow();
+  document.getElementById("addAdminForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = document.getElementById("addAdminMsg");
+    const email = document.getElementById("na-email").value.trim();
+    const pass = document.getElementById("na-pass").value;
+    const pass2 = document.getElementById("na-pass2").value;
+    function fail(t){ msg.style.color = "#f87171"; msg.textContent = t; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("اكتب بريد إلكتروني صح ✉️");
+    if(pass.length < 6) return fail("كلمة المرور لازم تكون 6 حروف على الأقل 🔒");
+    if(pass !== pass2) return fail("كلمتا المرور مش زي بعض — اكتبهما تاني ✍️");
+    msg.style.color = "var(--gold2)"; msg.textContent = "جاري إنشاء الحساب… ⏳";
+    try {
+      const res = await AOStore.createAdminUser(email, pass);
+      msg.style.color = "#4ade80";
+      msg.textContent = "تم إنشاء حساب الأدمن بنجاح ✓ " + res.email + " — يقدر يدخل لوحة التحكم من صفحة الدخول بنفس الإيميل والباسورد. إنت لسه مسجل دخولك عادي.";
+      e.target.reset();
+    } catch(err) {
+      const code = String((err && (err.code || err.message)) || "");
+      if(code.includes("email-already-in-use")) fail("الحساب ده موجود أصلاً — جرّب إيميل تاني أو ادخل بيه على طول.");
+      else if(code.includes("weak-password") || code.includes("WEAK_PASSWORD")) fail("كلمة المرور ضعيفة — اكتب 6 حروف على الأقل.");
+      else if(code.includes("invalid-email") || code.includes("INVALID_EMAIL")) fail("البريد الإلكتروني مش صح ✉️");
+      else if(code.includes("operation-not-allowed") || code.includes("OPERATION_NOT_ALLOWED")) fail("لسه ما فعّلتش Email/Password — من Firebase Console ← Authentication ← Sign-in method فعّل Email/Password الأول.");
+      else fail("حصلت مشكلة: " + ((err && err.message) || err));
+    }
+  });
   document.getElementById("logoutBtn").addEventListener("click", function(){ AOStore.signOut().catch(function(){}); });
   window.onAdminAuthChange = function(user){
     const login = document.getElementById("adminLogin"), app = document.getElementById("adminApp");
     if(user){
       login.classList.add("hidden"); app.classList.remove("hidden");
+      const ce=document.getElementById("currentAdminEmail"); if(ce) ce.textContent=user.email||"—";
+      refreshNotifUI();
       renderAdmin(); renderProductsAdmin(); renderCatsAdmin();
     } else {
       login.classList.remove("hidden"); app.classList.add("hidden");
