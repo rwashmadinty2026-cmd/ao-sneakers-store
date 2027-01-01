@@ -37,7 +37,9 @@ nav.main a:hover{color:var(--gold)}
 .btn.wa{background:#25d366}
 .btn.sm{padding:9px 18px;font-size:13px}
 .hero{position:relative;overflow:hidden}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero img.bg,.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video.bg{opacity:.75}
+.hero img.bg{opacity:.45}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(to left,#000 10%,rgba(0,0,0,.72) 55%,transparent),linear-gradient(to top,#0a0a0a,transparent 45%)}
 .hero .in{position:relative;padding:90px 0 100px;max-width:640px}
 .pill{display:inline-flex;gap:8px;border:1px solid rgba(201,162,39,.55);color:var(--gold);font-size:12px;font-weight:900;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.5)}
@@ -180,7 +182,7 @@ function card(p){return '<a class="card" href="#/product/'+p.id+'"><div class="i
 function home(){
 var feat=PRODUCTS.filter(function(p){return p.featured}).slice(0,4);
 var brands=BRANDS.map(function(b){return "<span>"+b.toUpperCase()+"<i>·</i></span>"}).join("");
-return '<section class="hero"><img class="bg" src="'+U("photo-1542291026-7eec264c27ff",1600)+'" alt=""><div class="shade"></div><div class="wrap"><div class="in">'
+return '<section class="hero"><video class="bg" autoplay muted loop playsinline poster="/hero-poster.jpg" preload="auto" aria-label="Always Original hero video"><source src="/hero.mp4" type="video/mp4"></video><img class="bg" src="'+U("photo-1542291026-7eec264c27ff",1600)+'" alt="" style="z-index:-1"><div class="shade"></div><div class="wrap"><div class="in">'
 +'<span class="pill">✦ AO · ALWAYS ORIGINAL · SNEAKERS STORE</span>'
 +'<h1>Not Just Sneakers…<span class="g">It\'s a Lifestyle</span></h1>'
 +'<p>أحذية أصلية 100% بالعلبة من Nike وAdidas وPuma وUnder Armour وNew Balance. Minimal · Clean · Premium — من الهرم، الجيزة، لباب بيتك في القاهرة والجيزة.</p>'
