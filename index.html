@@ -39,6 +39,33 @@ nav.main a:hover{color:var(--gold)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn.wa{background:#25d366}
 .btn.sm{padding:9px 18px;font-size:13px}
+/* Preloader */
+#preloader{position:fixed;inset:0;z-index:200;background:radial-gradient(700px 420px at 80% -10%,rgba(201,162,39,.16) 0%,transparent 60%),radial-gradient(600px 400px at 10% 110%,rgba(201,162,39,.10) 0%,transparent 55%),#0a0a0a;display:grid;place-items:center;transition:opacity .65s ease,visibility .65s}
+#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+#preloader::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(201,162,39,.28) 1.5px,transparent 1.6px);background-size:26px 26px;opacity:.4;mask-image:radial-gradient(600px 400px at 50% 45%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(600px 400px at 50% 45%,#000 30%,transparent 75%)}
+.pre-inner{position:relative;text-align:center;padding:24px;animation:preFloat 2.2s ease-in-out infinite}
+@keyframes preFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pre-logo-wrap{position:relative;width:220px;margin:0 auto 6px}
+.pre-logo-wrap img{width:100%;border-radius:26px;background:#000;padding:10px;border:1px solid rgba(201,162,39,.35);box-shadow:0 18px 40px rgba(0,0,0,.6);position:relative;z-index:1}
+.pre-ring{position:absolute;inset:-14px;border-radius:36px;border:3px dashed var(--gold);animation:preSpin 14s linear infinite;opacity:.85}
+@keyframes preSpin{to{transform:rotate(360deg)}}
+.pre-word{font-size:34px;font-weight:900;font-style:italic;color:#fff;line-height:1.2;margin-top:14px}
+.pre-word span{color:var(--gold)}
+.pre-sub{font-size:11px;font-weight:800;letter-spacing:4px;color:var(--gold)}
+.pre-bar{width:min(260px,70vw);height:10px;background:#141414;border:2px solid rgba(201,162,39,.45);border-radius:99px;margin:20px auto 10px;overflow:hidden;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.pre-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));border-radius:99px;transition:width .25s ease}
+.pre-text{font-weight:800;font-size:15px;color:var(--gold2)}
+.pre-dots i{font-style:normal;animation:preBlink 1.2s infinite}
+.pre-dots i:nth-child(2){animation-delay:.2s}.pre-dots i:nth-child(3){animation-delay:.4s}
+@keyframes preBlink{0%,60%,100%{opacity:.15}30%{opacity:1}}
+.pre-credit{margin-top:26px;padding-top:16px;border-top:1px dashed rgba(201,162,39,.4);font-size:13px;color:var(--mut)}
+.pre-credit-logo{width:150px;max-width:60vw;height:auto;margin:0 auto 10px;border-radius:12px}
+.pre-credit-title{font-weight:800;color:#fff;font-size:14px;margin-bottom:4px}
+.pre-credit-title .latin{color:var(--gold)}
+.pre-credit-line{font-weight:600;line-height:1.9}
+.pre-credit-line a{color:var(--gold2);font-weight:700;text-decoration:none}
+.pre-credit-line a:hover{text-decoration:underline}
+@media(max-width:640px){.pre-logo-wrap{width:170px}.pre-word{font-size:28px}.pre-bar{width:min(220px,72vw)}}
 .hero{position:relative;overflow:hidden}
 .hero img.bg,.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero video.bg{opacity:.75}
@@ -155,6 +182,22 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:transpa
 </style>
 </head>
 <body>
+<!-- Loading screen -->
+<div id="preloader" aria-hidden="true">
+<div class="pre-inner">
+<div class="pre-logo-wrap"><img src="/ao-logo.png" alt="Always Original"><span class="pre-ring"></span></div>
+<p class="pre-word">Always <span>Original</span></p>
+<p class="pre-sub">SNEAKERS STORE</p>
+<div class="pre-bar"><span id="preBarFill"></span></div>
+<p class="pre-text"><span id="preText">Loading</span><span class="pre-dots"><i>.</i><i>.</i><i>.</i></span></p>
+<div class="pre-credit">
+<img class="pre-credit-logo" src="/omarx-logo.png" alt="OmarX">
+<p class="pre-credit-title">Design &amp; Production: <span class="latin">OmarX</span></p>
+<p class="pre-credit-line">Phone: <a href="tel:+201065702869" dir="ltr">01065702869</a></p>
+<p class="pre-credit-line">Email: <a href="mailto:omarx.company@gmail.com" dir="ltr">omarx.company@gmail.com</a></p>
+</div>
+</div>
+</div>
 <header><div class="wrap hrow">
 <a class="logo" href="#/"><span class="ao">A<b>O</b></span><span class="lt"><b>ALWAYS <span>ORIGINAL</span></b><small>SNEAKERS STORE</small></span></a>
 <nav class="main">
@@ -206,11 +249,6 @@ return '<section class="hero"><video class="bg desk" autoplay muted loop playsin
 +'<div class="trust"><span>أصلي 100% بالعلبة</span><span>توصيل القاهرة والجيزة</span><span>+144K متابع على فيسبوك</span></div>'
 +'</div></div></section>'
 +'<div class="marquee"><div class="mtrack"><div style="display:flex">'+brands+'</div><div style="display:flex">'+brands+'</div></div></div>'
-+'<section><div class="wrap"><div class="headrow"><div><div class="kicker">SHOP BY SPORT</div><h2>اختار لعبتك</h2></div><a class="more" href="#/shop">شوف كل المنتجات ←</a></div>'
-+'<div class="cats">'
-+'<a class="cat" href="#/shop?category=Running"><img src="'+U("photo-1552346154-21d32810aba3")+'" alt="Running"><div class="shade"></div><div class="tx"><h3>RUNNING</h3><p>جري يومي وسباقات — راحة وسرعة في كل خطوة</p><span class="btn sm">اكتشف Running</span></div></a>'
-+'<a class="cat" href="#/shop?category=Soccer"><img src="'+U("photo-1579952363873-27f3bade9f55")+'" alt="Soccer"><div class="shade"></div><div class="tx"><h3>SOCCER</h3><p>أحذية كرة قدم احترافية للملاعب الطبيعية والصناعية</p><span class="btn sm">اكتشف Soccer</span></div></a>'
-+'</div></div></section>'
 +'<section style="padding-top:0"><div class="wrap"><div class="headrow"><div><div class="kicker">BEST SELLERS</div><h2>الأكثر طلباً</h2></div><a class="more" href="#/shop">الكتالوج كامل ←</a></div>'
 +'<div class="grid">'+feat.map(card).join("")+'</div></div></section>'
 +'<section class="about" id="about"><div class="wrap grid2">'
@@ -302,6 +340,24 @@ document.getElementById("waFloat").href=waGeneral();
 document.getElementById("yr").textContent=new Date().getFullYear();
 window.addEventListener("hashchange",route);
 route();
+// Preloader (like Mira Baby)
+(function(){
+var pre=document.getElementById("preloader"),fill=document.getElementById("preBarFill"),txt=document.getElementById("preText");
+if(!pre)return;
+var words=["Loading","جاري التجهيز","أهلاً بيك في Always Original"];
+var wi=0,p=0,done=false;
+var wTimer=setInterval(function(){wi=(wi+1)%words.length;if(txt)txt.textContent=words[wi];},1100);
+var pTimer=setInterval(function(){p=Math.min(92,p+Math.random()*14+4);if(fill)fill.style.width=p+"%";},180);
+function finish(){
+if(done)return;done=true;
+clearInterval(wTimer);clearInterval(pTimer);
+if(fill)fill.style.width="100%";
+setTimeout(function(){pre.classList.add("done");setTimeout(function(){if(pre.parentNode)pre.parentNode.removeChild(pre);},700);},350);
+}
+window.addEventListener("load",function(){setTimeout(finish,900);});
+setTimeout(finish,3200);
+setTimeout(function(){if(pre.parentNode)pre.parentNode.removeChild(pre);},6000);
+})();
 </script>
 </body>
 </html>
