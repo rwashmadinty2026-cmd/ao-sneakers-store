@@ -137,7 +137,15 @@ footer p{color:var(--mut);line-height:1.9;margin-top:14px;max-width:420px}
 footer h4{margin-bottom:14px;font-weight:900}
 footer ul{list-style:none;color:var(--mut);line-height:2.1}
 footer ul a:hover{color:var(--gold)}
-.copy{border-top:1px solid var(--line);padding:18px;text-align:center;font-size:12px;color:#52525b}
+.omarx-bar{border-top:1px solid var(--line);margin-top:6px}
+.omarx-in{max-width:1200px;margin:0 auto;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.omarx-in img{width:140px;max-width:42vw;height:auto;border-radius:12px;flex:0 0 auto}
+.omarx-txt{font-weight:800;color:#fff;font-size:14px}
+.omarx-txt .latin{color:var(--gold)}
+.omarx-contacts{display:flex;gap:10px 28px;flex-wrap:wrap;font-size:13px;color:var(--mut);font-weight:600}
+.omarx-contacts a{color:var(--gold2);font-weight:700}
+.omarx-contacts a:hover{text-decoration:underline}
+@media(max-width:640px){.omarx-in{flex-direction:column;text-align:center;justify-content:center;padding:24px 20px 86px}.omarx-contacts{justify-content:center;text-align:center}}
 .wafloat{position:fixed;bottom:20px;left:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 10px 30px rgba(37,211,102,.45)}
 .filters{background:#171717;border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:28px}
 .fgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -153,6 +161,16 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:transpa
 .pd{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:36px 0 70px;align-items:start}
 .pd .im{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
 .pd .im img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pd .im.gal img#galMain{transition:opacity .18s ease}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;line-height:1}
+.gal-nav.prev{right:12px}.gal-nav.next{left:12px}
+.gal-count{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);direction:ltr;z-index:3}
+.gal-thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.gal-thumb{width:78px;height:78px;flex:0 0 auto;border-radius:14px;overflow:hidden;border:2px solid var(--line);cursor:pointer;background:#27272a;padding:0}
+.gal-thumb img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.gal-thumb.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.35)}
+.gal-hint{font-size:12px;color:#71717a;margin-top:2px;font-weight:700}
+.card .imgs-badge{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
 .pd h1{font-size:36px;margin-top:12px}
 .bigprice{color:var(--gold);font-weight:900;font-size:30px;margin-top:14px}
 .bigprice s{color:#71717a;font-size:18px;margin-right:10px}
@@ -218,14 +236,15 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:transpa
 <div><h4>تسوق</h4><ul><li><a href="#/shop">كل المنتجات</a></li><li><a href="#/shop?category=Running">Running</a></li><li><a href="#/shop?category=Soccer">Soccer</a></li></ul></div>
 <div><h4>تواصل</h4><ul><li>الهرم، الجيزة — مصر</li><li dir="ltr" style="text-align:right">+20 11 10141818</li><li>مفتوح يومياً</li><li><a href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">فيسبوك</a></li></ul></div>
 </div>
-<div class="copy">© <span id="yr"></span> Always Original — AO Sneakers Store · جميع المنتجات أصلية 100%</div>
-</div><div style="text-align:center;padding:0 20px 18px"><a href="/admin" style="color:#52525b;font-size:12px;font-weight:700">دخول الأدمن</a></div>
-<div style="border-top:1px solid rgba(255,255,255,.12);margin-top:10px">
-  <div style="max-width:1200px;margin:0 auto;padding:28px 20px 8px;text-align:center">
-    <img src="/omarx-logo.png" alt="OmarX" style="width:150px;max-width:60vw;height:auto;margin:0 auto 10px;border-radius:12px">
-    <p style="font-weight:800;color:#fff;font-size:14px;margin-bottom:4px">Design &amp; Production: <span style="color:#c9a227">OmarX</span></p>
-    <p style="font-weight:600;color:#a1a1aa;font-size:13px;line-height:1.9">Phone: <a href="tel:+201065702869" dir="ltr" style="color:#e3c04a;font-weight:700">01065702869</a></p>
-    <p style="font-weight:600;color:#a1a1aa;font-size:13px;line-height:1.9">Email: <a href="mailto:omarx.company@gmail.com" style="color:#e3c04a;font-weight:700">omarx.company@gmail.com</a></p>
+</div>
+<div class="omarx-bar">
+  <div class="omarx-in">
+    <img src="/omarx-logo.png" alt="OmarX">
+    <p class="omarx-txt">Design &amp; Production: <span class="latin">OmarX</span></p>
+    <div class="omarx-contacts">
+      <span>Phone: <a href="tel:+201065702869" dir="ltr">01065702869</a></span>
+      <span>Email: <a href="mailto:omarx.company@gmail.com">omarx.company@gmail.com</a></span>
+    </div>
   </div>
 </div>
 </footer>
@@ -247,6 +266,7 @@ var prods=AOStore.getProducts();
 PRODUCTS=prods;
 // keep product shape consistent for storefront (image/price/oldPrice/category)
 PRODUCTS=PRODUCTS.map(function(p){return Object.assign({},p,{image:p.image||p.img||"",category:p.category||p.cat||"Running",oldPrice:(p.oldPrice!=null?p.oldPrice:(p.old||0))});});
+PRODUCTS=PRODUCTS.map(function(p){var imgs=[];if(Array.isArray(p.images)&&p.images.length)imgs=p.images.filter(Boolean);if(p.image&&imgs.indexOf(p.image)<0)imgs.unshift(p.image);if(p.img&&imgs.indexOf(p.img)<0)imgs.push(p.img);if(!imgs.length)imgs=["/favicon.png"];return Object.assign({},p,{images:imgs,image:imgs[0]});});
 var cats=AOStore.getCategories()||[];
 var brands={};
 PRODUCTS.forEach(function(p){if(p.brand)brands[p.brand]=1;});
@@ -257,7 +277,7 @@ refreshCatalog();
 function fmt(n){return n.toLocaleString("en-US")+" ج.م"}
 function waLink(p,size){var pr=p.price;try{if(p.variants&&p.variants.length){var v=p.variants.filter(function(x){return String(x.name)===String(size)})[0];if(v)pr=v.price;}}catch(e){}var lines=["أهلاً Always Original 👋","عاوز أطلب: "+p.name+" ("+p.brand+")",size?("المقاس: "+size):"المقاس: لسه محتاج تأكيد","السعر: "+fmt(pr)];return "https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"))}
 function waGeneral(){return "https://wa.me/"+WA+"?text="+encodeURIComponent("أهلاً Always Original، عندي استفسار عن الأحذية المتاحة 👟")}
-function card(p){return '<a class="card" href="#/product/'+p.id+'"><div class="im"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">Original 100%</span></div><div class="bd"><div class="meta"><b>'+p.brand+'</b><span>'+p.category+'</span></div><h3>'+p.name+'</h3><div class="cw">'+p.colorway+' · مقاسات '+p.sizes.join(" - ")+'</div><div class="price">'+fmt(p.price)+(p.oldPrice?'<s>'+fmt(p.oldPrice)+'</s>':'')+'</div><div class="view">عرض المنتج ←</div></div></a>'}
+function card(p){var n=(p.images&&p.images.length)||1;return '<a class="card" href="#/product/'+p.id+'"><div class="im"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">Original 100%</span>'+(n>1?'<span class="imgs-badge">📸 '+n+' صور</span>':'')+'</div><div class="bd"><div class="meta"><b>'+p.brand+'</b><span>'+p.category+'</span></div><h3>'+p.name+'</h3><div class="cw">'+p.colorway+' · مقاسات '+p.sizes.join(" - ")+'</div><div class="price">'+fmt(p.price)+(p.oldPrice?'<s>'+fmt(p.oldPrice)+'</s>':'')+'</div><div class="view">عرض المنتج ←</div></div></a>'}
 function home(){
 var feat=PRODUCTS.filter(function(p){return p.featured}).slice(0,4);
 var brands=BRANDS.map(function(b){return "<span>"+b.toUpperCase()+"<i>·</i></span>"}).join("");
@@ -326,8 +346,12 @@ if(!p)return '<section style="text-align:center;padding:90px 20px"><h2>المن�
 SEL=null;
 var rel=PRODUCTS.filter(function(x){return x.id!==p.id&&(x.category===p.category||x.brand===p.brand)}).slice(0,4);
 var szs=p.sizes.map(function(s){return '<button class="szbig" data-s="'+s+'" onclick="pickSize('+s+',this)">'+s+'</button>'}).join("");
+var imgs=(p.images&&p.images.length?p.images:[p.image]);
+var galMain='<div class="im gal"><img id="galMain" src="'+imgs[0]+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">Original 100% · بالعلبة</span>'+(imgs.length>1?'<button type="button" class="gal-nav prev" onclick="galStep(-1)" aria-label="الصورة السابقة">›</button><button type="button" class="gal-nav next" onclick="galStep(1)" aria-label="الصورة التالية">‹</button><span class="gal-count" id="galCount">1 / '+imgs.length+'</span>':'')+'</div>';
+var galThumbs=imgs.length>1?'<div class="gal-thumbs" id="galThumbs">'+imgs.map(function(src,i){return '<button type="button" class="gal-thumb'+(i===0?' on':'')+'" data-i="'+i+'" onclick="galGo('+i+')" aria-label="صورة '+(i+1)+'"><img loading="lazy" src="'+src+'" alt=""></button>'}).join("")+'</div><p class="gal-hint">مرّر أو دوس الأسهم لعرض باقي الصور 📸</p>':"";
+window._galImgs=imgs;window._galIdx=0;
 return '<div class="wrap"><div style="padding-top:26px"><a class="back" href="#/shop">→ رجوع للمتجر</a>'
-+'<div class="pd"><div class="im"><img src="'+p.image+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">Original 100% · بالعلبة</span></div>'
++'<div class="pd"><div>'+galMain+galThumbs+'</div>'
 +'<div><div class="meta" style="font-size:12px"><b>'+p.brand+'</b><span>'+p.category+'</span><span style="color:var(--mut)">'+p.colorway+'</span></div>'
 +'<h1>'+p.name+'</h1><div class="bigprice">'+fmt(p.price)+(p.oldPrice?'<s>'+fmt(p.oldPrice)+'</s>':'')+'</div>'
 +'<div class="avail">● متوفر — اطلب دلوقتي</div><p class="desc">'+p.desc+'</p>'
@@ -342,6 +366,8 @@ return '<div class="wrap"><div style="padding-top:26px"><a class="back" href="#/
 +'</div>';
 }
 function pickSize(s,el){SEL=s;document.querySelectorAll(".szbig").forEach(function(b){b.classList.remove("on")});el.classList.add("on");document.getElementById("selLbl").textContent="— المختار: "+s;document.getElementById("perr").textContent=""}
+function galGo(i){var imgs=window._galImgs||[];if(!imgs.length)return;window._galIdx=((i%imgs.length)+imgs.length)%imgs.length;var m=document.getElementById("galMain");if(!m)return;m.style.opacity="0";setTimeout(function(){m.src=imgs[window._galIdx];m.onload=function(){m.style.opacity="1"};setTimeout(function(){m.style.opacity="1"},350);},120);var c=document.getElementById("galCount");if(c)c.textContent=(window._galIdx+1)+" / "+imgs.length;document.querySelectorAll(".gal-thumb").forEach(function(t){t.classList.toggle("on",+t.getAttribute("data-i")===window._galIdx)});var th=document.querySelector(".gal-thumb.on");if(th)th.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"})}
+function galStep(d){galGo((window._galIdx||0)+d)}
 function order(id){var p=null;PRODUCTS.forEach(function(x){if(x.id===id)p=x});if(!SEL){document.getElementById("perr").textContent="اختار مقاسك الأول 👟";return}try{if(window.AOStore&&AOStore.recordOrder)AOStore.recordOrder(p,SEL);}catch(e){console.warn(e)}window.open(waLink(p,SEL),"_blank")}
 function route(keepScroll){
 refreshCatalog();
@@ -352,16 +378,17 @@ var qs=h.split("?")[1]||"";var pr={};qs.split("&").forEach(function(kv){var a=kv
 app.innerHTML=shop(pr);
 }else if(h.indexOf("#/product/")===0){
 app.innerHTML=product(decodeURIComponent(h.slice(10)));
+(function(){var m=document.getElementById("galMain");if(!m||!(window._galImgs&&window._galImgs.length>1))return;var x0=null;m.addEventListener("touchstart",function(e){x0=e.changedTouches[0].clientX},{passive:true});m.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>42)galStep(dx<0?1:-1);x0=null},{passive:true});})();
 }else{
 app.innerHTML=home();
 }
-if(!keepScroll)window.scrollTo(0,0);
+if(!keepScroll){var _hs=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior="auto";window.scrollTo(0,0);document.body.scrollTop=0;document.documentElement.scrollTop=0;document.documentElement.style.scrollBehavior=_hs;requestAnimationFrame(function(){window.scrollTo(0,0)});}
 }
 window.route=route;
 document.getElementById("waTop").href=waGeneral();
 document.getElementById("waFloat").href=waGeneral();
-document.getElementById("yr").textContent=new Date().getFullYear();
-window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",function(){route();});
+try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
 route();
 // Preloader (like Mira Baby)
 (function(){
