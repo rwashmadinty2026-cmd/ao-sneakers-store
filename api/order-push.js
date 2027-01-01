@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
     const topic = String(data.topic || "ao-always-original-orders-9f3k7x2q").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64) || "ao-always-original-orders-9f3k7x2q";
     const message = String(data.message || "🧾 أوردر جديد من متجر Always Original").slice(0, 1000);
     const title = String(data.title || "🧾 أوردر جديد — Always Original").slice(0, 200);
-    const r = await fetch("https://ntfy.sh/" + topic, {
+    const r = await fetch("https://ntfy.sh/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ topic, message, title, priority: 4, tags: ["shopping"] })
