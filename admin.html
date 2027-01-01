@@ -170,6 +170,20 @@ a{color:inherit;text-decoration:none}
       </div>
     </div>
     <div class="panel">
+      <h3>📱 إشعارات الموبايل — حتى لو الموقع مقفول</h3>
+      <p class="settings-note" style="margin-top:0">دي بتخلي تنبيه الأوردر الجديد يوصلك في <b>شريط إشعارات الموبايل</b> زي أي أبلكيشن، حتى لو الموقع واللوحة مقفولين خالص. دوس الزرار ده من الموبايل اللي عايز توصله الإشعارات ووافق على إذن المتصفح.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <button class="btn" type="button" id="enablePushBtn">📱 فعّل إشعارات الموبايل</button>
+        <span id="pushStatus" style="color:var(--mut);font-weight:700;font-size:13.5px"></span>
+      </div>
+      <div class="settings-note" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+        <b style="color:var(--gold2)">طريقة بديلة فورية (من غير أي إعداد):</b><br>
+        1) نزّل أبلكيشن <b>ntfy</b> من متجر الموبايل (أندرويد / آيفون).<br>
+        2) افتحه ودوس <b>+</b> واشترك في الموضوع ده: <b dir="ltr" id="ntfyTopic" style="color:var(--gold2);user-select:all">ao-always-original-orders-9f3k7x2q</b><br>
+        3) كل أوردر جديد هيجيلك نوتفيكيشن في شريط الإشعارات على طول — حتى لو الموقع مقفول. جرّب تعمل طلب تجريبي من المتجر.
+      </div>
+    </div>
+    <div class="panel">
       <h3>👤 إضافة حساب أدمن جديد</h3>
       <p class="settings-note" style="margin-top:0">أنت مسجل دخولك حاليًا بـ: <b id="currentAdminEmail" dir="ltr" style="color:var(--gold2)">—</b><br>الحساب الجديد بيتنشأ في Firebase Authentication (Email/Password) وهيقدر يسجل دخول من صفحة الدخول بالإيميل والباسورد دول. إنت هتفضل مسجل دخولك عادي ومش هتطلع من الجلسة.</p>
       <form id="addAdminForm">
@@ -216,6 +230,7 @@ a{color:inherit;text-decoration:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js"></script>
 <script src="/ao-store.js"></script>
 <script>
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -346,7 +361,7 @@ a{color:inherit;text-decoration:none}
     if(t==="products") renderProductsAdmin();
     if(t==="cats") renderCatsAdmin();
     if(t==="orders") renderAdmin();
-    if(t==="settings"){ refreshNotifUI(); const ce=document.getElementById("currentAdminEmail"); if(ce) ce.textContent=(window.AO_ADMIN_USER&&window.AO_ADMIN_USER.email)||"—"; }
+    if(t==="settings"){ refreshNotifUI(); refreshPushUI(); const ce=document.getElementById("currentAdminEmail"); if(ce) ce.textContent=(window.AO_ADMIN_USER&&window.AO_ADMIN_USER.email)||"—"; }
     window.scrollTo({top:0,behavior:"smooth"});
   }
   function fillCatOptions(sel){
@@ -504,6 +519,42 @@ a{color:inherit;text-decoration:none}
   });
   document.getElementById("adminSearch").addEventListener("input", renderAdmin);
   addVariantRow();
+  function refreshPushUI(){
+    const el = document.getElementById("pushStatus");
+    const btn = document.getElementById("enablePushBtn");
+    if(!el) return;
+    const topicEl = document.getElementById("ntfyTopic");
+    if(topicEl && window.AOStore && AOStore.pushTopic) topicEl.textContent = AOStore.pushTopic;
+    const hasKey = !!(window.AOStore && AOStore.hasPushKey && AOStore.hasPushKey());
+    const token = (window.AOStore && AOStore.pushToken) ? AOStore.pushToken() : "";
+    if(token){ el.style.color = "#4ade80"; el.textContent = "✅ إشعارات الموبايل مفعّلة على الجهاز ده — هيجيلك نوتفيكيشن في شريط الإشعارات لما ييجي أوردر جديد."; if(btn) btn.textContent = "📱 إشعارات الموبايل مفعّلة ✓"; return; }
+    if(!hasKey){ el.style.color = "var(--mut)"; el.textContent = "لسه مفتاح Web Push (VAPID) ما اتضافش للموقع — ابعت لنا المفتاح من Firebase Console وهنركّبه. لحد كده استخدم طريقة ntfy اللي تحت، شغالة فورًا."; return; }
+    el.style.color = "var(--mut)"; el.textContent = "لسه ما فعّلتش على الجهاز ده — دوس الزرار ووافق على إذن المتصفح.";
+  }
+  async function enablePushNotifications(){
+    const el = document.getElementById("pushStatus");
+    const btn = document.getElementById("enablePushBtn");
+    if(btn){ btn.disabled = true; }
+    try {
+      await AOStore.registerPushNotifications();
+      if(el){ el.style.color = "#4ade80"; el.textContent = "✅ تمام! إشعارات الموبايل اتفعّلت على الجهاز ده. اعمل طلب تجريبي من المتجر وهتوصلك نوتفيكيشن في شريط الإشعارات."; }
+      refreshPushUI();
+    } catch(err) {
+      const code = String((err && (err.message || err.code)) || err);
+      if(el){
+        if(code.includes("VAPID_NOT_SET")){ el.style.color = "#f87171"; el.textContent = "لسه مفتاح Web Push (VAPID) ما اتضافش — من Firebase Console ← Project settings ← Cloud Messaging ← Generate key pair وابعت المفتاح هنا في المحادثة وهنركّبه. أو استخدم طريقة ntfy اللي تحت وشغّلها بنفسك فورًا."; }
+        else if(code.includes("PERMISSION_DENIED")){ el.style.color = "#f87171"; el.textContent = "🚫 إذن الإشعارات مرفوض من المتصفح — فعّله من إعدادات المتصفح لموقع always-original.vercel.app وبعدين ارجع دوس الزرار تاني."; }
+        else { el.style.color = "#f87171"; el.textContent = "حصلت مشكلة: " + code; }
+      }
+    } finally { if(btn){ btn.disabled = false; } }
+  }
+  document.getElementById("enablePushBtn").addEventListener("click", enablePushNotifications);
+  window.addEventListener("ao:push-message", e => {
+    const d = (e.detail && (e.detail.data || e.detail.notification)) || {};
+    notifyNewOrder({ no: d.no || ("AO-" + Date.now().toString().slice(-6)), total: Number(d.total || 0), customer: { name: d.customer || "عميل جديد" }, items: [{ name: d.item || "منتج AO" }] });
+  });
+  refreshPushUI();
+
   document.getElementById("addAdminForm").addEventListener("submit", async e => {
     e.preventDefault();
     const msg = document.getElementById("addAdminMsg");

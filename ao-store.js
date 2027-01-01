@@ -159,7 +159,20 @@ function getOrders(){
   if(ORDERS_CACHE) return ORDERS_CACHE;
   try{ return JSON.parse(localStorage.getItem("ao_orders") || "[]"); }catch(e){ return []; }
 }
+var PUSH_TOPIC = "ao-always-original-orders-9f3k7x2q";
+function publishOrderPush(o){
+  try{
+    var cust = (o.customer && o.customer.name) || "عميل جديد";
+    var item = (o.items && o.items[0] && o.items[0].name) || "منتج AO";
+    var total = Number(o.total || 0).toLocaleString("en-US") + " ج.م";
+    var msg = "🧾 أوردر جديد " + (o.no || "") + "\n" + cust + " • " + item + " • " + total + "\nافتح لوحة الأدمن تشوف الطلب";
+    try{
+      fetch("/api/order-push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic: PUSH_TOPIC, title: "🧾 أوردر جديد " + (o.no || ""), message: msg }) }).catch(function(){});
+    }catch(e){}
+  }catch(e){}
+}
 function saveOrder(o){
+  publishOrderPush(o);
   // Always save locally first so the admin panel shows it on this device even if
   // Firestore rules deny the write (rules must be enabled in Firebase Console).
   try{ var all0 = getOrders(); all0.unshift(o); localStorage.setItem("ao_orders", JSON.stringify(all0)); }catch(e){}
@@ -262,6 +275,39 @@ function createAdminUser(email, password){
   }
 }
 
+/* ---------- Web Push (FCM) — إشعارات حتى لو الموقع مقفول ---------- */
+// ⚠️ املأ مفتاح VAPID من Firebase Console ← Project settings ← Cloud Messaging ← Web Push certificates ← Generate key pair
+var VAPID_KEY = "";
+function savePushToken(token){
+  try{ localStorage.setItem("ao_push_token", token); }catch(e){}
+  if(fbDb && token){
+    var docId = String(token).replace(/\//g, "_").slice(0, 400);
+    fbDb.collection("pushTokens").doc(docId).set({ token: token, updatedAt: new Date().toISOString(), userAgent: navigator.userAgent || "" }).catch(function(e){ console.warn("push token save:", e); });
+  }
+}
+function registerPushNotifications(){
+  if(!VAPID_KEY) return Promise.reject(new Error("VAPID_NOT_SET"));
+  if(typeof firebase === "undefined" || !firebase.messaging) return Promise.reject(new Error("Firebase Messaging غير محمّل"));
+  if(!("serviceWorker" in navigator) || !("Notification" in window)) return Promise.reject(new Error("المتصفح ده ما بيدعمش Web Push"));
+  var messaging = null;
+  try{ messaging = firebase.messaging(); }catch(e){ return Promise.reject(e); }
+  try{
+    messaging.onMessage(function(payload){
+      try{ window.dispatchEvent(new CustomEvent("ao:push-message", { detail: payload })); }catch(e){}
+    });
+  }catch(e){}
+  return Notification.requestPermission().then(function(perm){
+    if(perm !== "granted") throw new Error("PERMISSION_" + perm.toUpperCase());
+    return navigator.serviceWorker.register("/firebase-messaging-sw.js").then(function(reg){
+      return messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    }).then(function(token){
+      if(!token) throw new Error("ما وصلش توكن من Firebase");
+      savePushToken(token);
+      return token;
+    });
+  });
+}
+
 window.AOStore = {
   getCategories: function(){ return CATEGORIES; },
   getProducts: function(){ return PRODUCTS; },
@@ -289,6 +335,10 @@ window.AOStore = {
   signIn: function(e, p){ return fbAuth ? fbAuth.signInWithEmailAndPassword(e, p) : Promise.reject(new Error("Firebase Auth غير مهيأ بعد")); },
   signOut: function(){ return fbAuth ? fbAuth.signOut() : Promise.resolve(); },
   createAdminUser: createAdminUser,
+  registerPushNotifications: registerPushNotifications,
+  pushTopic: PUSH_TOPIC,
+  hasPushKey: function(){ return !!VAPID_KEY; },
+  pushToken: function(){ try{ return localStorage.getItem("ao_push_token") || ""; }catch(e){ return ""; } },
   firebaseConfig: FIREBASE_CONFIG
 };
 window.getOrders = getOrders;
