@@ -3,7 +3,6 @@
    otherwise everything falls back to localStorage on this device (same pattern as Mira Baby). */
 (function(){
 "use strict";
-var WA = "201110141818";
 
 var DEFAULT_CATEGORIES = [
   { name: "Running", icon: "🏃", desc: "جري وراحة يومية" },
@@ -211,7 +210,7 @@ function recordOrder(product, size){
     items: [{ name: (product && product.name) || "منتج AO", size: size || "", qty: 1, price: price }],
     ship: 0,
     total: price,
-    payMethod: "واتساب — عند الاستلام",
+    payMethod: "عند الاستلام",
     customer: { name: "", phone: "", city: "القاهرة والجيزة", address: "" }
   };
   saveOrder(o);
@@ -219,7 +218,6 @@ function recordOrder(product, size){
 }
 
 window.AOStore = {
-  WA: WA,
   getCategories: function(){ return CATEGORIES; },
   getProducts: function(){ return PRODUCTS; },
   setCategories: function(v){ CATEGORIES = v; persistStore(); syncCategoriesToFirestore(); },
@@ -230,6 +228,15 @@ window.AOStore = {
   getOrders: getOrders,
   saveOrder: saveOrder,
   recordOrder: recordOrder,
+  saveCustomerOrder: function(order){
+    var o = Object.assign({}, order);
+    if(!o.no) o.no = nextOrderNo();
+    if(!o.date) o.date = new Date().toISOString();
+    if(!o.status) o.status = "جديد";
+    if(!o.payMethod) o.payMethod = "عند الاستلام";
+    saveOrder(o);
+    return o;
+  },
   setOrderStatus: setOrderStatus,
   deleteOrder: deleteOrder,
   clearAllOrders: clearAllOrders,

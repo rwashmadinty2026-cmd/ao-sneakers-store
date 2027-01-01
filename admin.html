@@ -167,7 +167,7 @@ a{color:inherit;text-decoration:none}
     <button class="btn ghost" onclick="exportOrders()">تصدير JSON</button>
     <button class="btn" onclick="if(confirm('مسح كل الأوردرات؟')){clearAllOrders()}">مسح الكل</button>
   </div>
-  <div class="notice">الأوردرات هنا بتتسجل تلقائياً لما عميل يطلب من المتجر (زرار واتساب) — وكمان تقدر تضيف أوردر يدوي تحت. لو Firestore مش مفعّل في مشروع alwa-f93ad لسه، البيانات هتتحفظ محلياً على الجهاز ده بس لحد ما تفعّله.</div>
+  <div class="notice">الأوردرات هنا بتتسجل تلقائياً لما عميل يأكّد طلب من المتجر بعد ملء بياناته — وكمان تقدر تضيف أوردر يدوي تحت. البيانات متزامنة مركزياً في Firebase (مشروع alwa-f93ad) وتظهر من أي جهاز بعد تسجيل دخول الأدمن.</div>
   <div class="panel">
     <h3>إضافة أوردر يدوي</h3>
     <form id="manualOrderForm">
@@ -228,7 +228,7 @@ a{color:inherit;text-decoration:none}
           <select onchange="setOrderStatus('${esc(o.no)}', this.value)">
             ${["جديد","تم التأكيد","تم الشحن","تم التوصيل","ملغي"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
           </select>
-          <a target="_blank" href="https://wa.me/201110141818?text=${encodeURIComponent("طلب "+o.no+" — إجمالي "+(o.total||0)+" ج.م للعميل "+((o.customer&&o.customer.name)||""))}">واتساب العميل</a>
+          ${((o.customer&&o.customer.phone))?`<a href="tel:${esc(String(o.customer.phone).replace(/[^0-9+]/g,""))}">📞 اتصل بالعميل</a>`:""}
           <button class="mini-btn danger" onclick="deleteOrder('${esc(o.no)}')">حذف</button>
         </div>
       </div>`).join("")
