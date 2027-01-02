@@ -19,7 +19,7 @@ var DEFAULT_PRODUCTS = [
   {id:"puma-velocity-nitro", name:"Puma Velocity Nitro", brand:"Puma", category:"Running", cat:"Running", price:5200, oldPrice:0, old:0, image:U("photo-1606107557195-0e29a4b5b4aa"), sizes:[40,41,42,43,44], badge:"جديد", colorway:"White / Black", featured:1, desc:"تقنية Nitro الرغوية من Puma لاستجابة عالية في كل خطوة، مع تصميم نظيف بريميوم. أصلي 100% من Always Original."},
   {id:"nike-mercurial-cleats", name:"Nike Mercurial Vapor FG", brand:"Nike", category:"Soccer", cat:"Soccer", price:8900, oldPrice:10200, old:10200, image:U("photo-1511886929837-354d827aae26"), sizes:[40,41,42,43,44,45], badge:"Soccer", colorway:"Black / Gold", featured:1, desc:"حذاء كرة قدم احترافي للملاعب الطبيعية بخفة استثنائية وقبضة ممتازة. مصمم للسرعة والانطلاق — أصلي بالعلبة."},
   {id:"new-balance-fresh-foam", name:"New Balance Fresh Foam X", brand:"New Balance", category:"Running", cat:"Running", price:5400, oldPrice:0, old:0, image:U("photo-1552346154-21d32810aba3"), sizes:[41,42,43,44], colorway:"Grey / White", desc:"راحة Fresh Foam الأسطورية للجري والمشي الطويل، بثبات عالٍ وخامات بريميوم. أصلي 100% من AO Sneakers Store."},
-  {id:"adidas-advantage", name:"Adidas Advantage Original", brand:"Adidas", category:"Running", cat:"Running", price:3100, oldPrice:3600, old:3600, image:U("photo-1560769629-975ec94e6a86"), sizes:[40,41,42,43], badge:"وصل حديثاً", colorway:"Black / Gold Edition", desc:"إصدار Advantage الأصلي بالعلبة — مظهر نظيف وبسيط يناسب كل إطلالاتك. متوفر الآن لدى Always Original في الهرم، جيزة."}
+  {id:"adidas-advantage", name:"Adidas Advantage Original", brand:"Adidas", category:"Running", cat:"Running", price:3100, oldPrice:3600, old:3600, image:U("photo-1560769629-975ec94e6a86"), sizes:[40,41,42,43], badge:"وصل حديثاً", colorway:"Black / Gold Edition", desc:"إصدار Advantage الأصلي بالعلبة — مظهر نظيف وبسيط يناسب كل إطلالاتك. متوفر الآن لدى Always Original."}
 ];
 
 function clone(v){ try{ return JSON.parse(JSON.stringify(v)); }catch(e){ return v; } }
@@ -29,6 +29,130 @@ function loadStoreList(key, fallback){
 }
 var CATEGORIES = loadStoreList("ao_categories_v2", DEFAULT_CATEGORIES);
 var PRODUCTS = loadStoreList("ao_products_v2", DEFAULT_PRODUCTS);
+var DEFAULT_SITE_CONTENT = {
+  whatsappNumber: "201110141818",
+  whatsappMessage: "أهلاً، محتاج أستفسر عن موديل من المتجر.",
+  pageTitle: "Always Original | AO Sneakers Store — أحذية أصلية 100%",
+  pageDescription: "Always Original (AO) Sneakers Store. أحذية أصلية 100% بالعلبة من Nike وAdidas وPuma وUnder Armour وNew Balance. توصيل لجميع المحافظات وطلب مباشر من الموقع.",
+  socialDescription: "Not Just Sneakers… It's a Lifestyle · Original Pieces Only · Minimal · Clean · Premium",
+  navHome: "الرئيسية", navShop: "المتجر", navRunning: "Running", navSoccer: "Soccer", navAbout: "عن البراند", navContact: "تواصل معانا", headerShop: "المتجر",
+  heroPill: "✦ AO · ALWAYS ORIGINAL · SNEAKERS STORE", heroTitle: "Not Just Sneakers…", heroSubtitle: "It's a Lifestyle",
+  heroDescription: "أحذية أصلية 100% بالعلبة من Nike وAdidas وPuma وUnder Armour وNew Balance. Minimal · Clean · Premium — توصيل لباب بيتك في أي محافظة.",
+  heroShop: "🛍 تسوق دلوقتي", heroWhatsapp: "📲 تواصل واتساب", trustOriginal: "أصلي 100% بالعلبة", trustDelivery: "توصيل جميع المحافظات", trustFollowers: "+144K متابع على فيسبوك",
+  bestSellersKicker: "BEST SELLERS", bestSellersTitle: "الأكثر طلباً", catalogLink: "الكتالوج كامل ←", cardOriginalBadge: "Original 100%",
+  aboutKicker: "ABOUT AO", aboutTitle: "Always Original", aboutSubtitle: "مش مجرد محل… أسلوب حياة",
+  aboutDescription: "بنقدّم لك أحذية أصلية 100% من أكبر البراندات العالمية — Nike، Adidas، Puma، Under Armour وNew Balance — بالعلبة وبأعلى جودة. فلسفتنا بسيطة: Minimal · Clean · Premium.",
+  featureOriginalTitle: "أصلي 100%", featureOriginalText: "قطع أصلية بالعلبة فقط، بدون أي تقليد", featureDeliveryTitle: "جميع المحافظات", featureDeliveryText: "توصيل لباب البيت في أي محافظة", featureSupportTitle: "خدمة عملاء", featureSupportText: "فريقنا جاهز يرد على استفساراتك عبر واتساب.",
+  aboutFacebook: "تابعنا على فيسبوك", ctaTitle: "جاهز تلاقي", ctaAccent: "مقاسك الأصلي؟",
+  ctaDescription: "اختار الموديل والمقاس، املأ بياناتك، وأكّد الطلب في ثواني — وهنكلّمك نأكد التوفر والسعر والتوصيل لباب بيتك في أي محافظة.",
+  ctaShop: "🛍 تصفح المتجر", ctaModels: "👟 شوف الموديلات",
+  footerDescription: "Not Just Sneakers… It's a Lifestyle. قطع أصلية فقط — Minimal · Clean · Premium. توصيل لجميع المحافظات.",
+  footerFacebook: "صفحتنا على فيسبوك", footerShopTitle: "تسوق", footerAllProducts: "كل المنتجات", footerRunning: "Running", footerSoccer: "Soccer",
+  footerContactTitle: "تواصل", footerHours: "مفتوح يومياً", footerWhatsapp: "تواصل واتساب",
+  shopKicker: "AO CATALOG", shopTitle: "المتجر الأصلي", shopDescription: "كل القطع أصلية 100% وبالعلبة. صفّي حسب البراند أو الفئة أو المقاس، واطلب مقاسك مباشرة من صفحة المنتج.",
+  shopFilters: "⚙ بحث وتصفية", shopSearch: "بحث بالاسم", shopSearchPlaceholder: "مثال: Air Max", shopBrand: "البراند", shopCategory: "الفئة", shopSort: "الترتيب", shopSize: "المقاس", shopMaxPrice: "أقصى سعر:",
+  sortFeatured: "الأكثر تميزاً", sortPriceAsc: "السعر: من الأقل", sortPriceDesc: "السعر: من الأعلى", sortName: "الاسم أبجدياً", shopProductCount: "منتج متاح", shopReset: "إعادة تعيين الفلاتر", noResultsTitle: "لا توجد نتائج مطابقة", noResultsText: "جرّب توسّع نطاق السعر أو شيل فلتر المقاس.", shopViewAll: "عرض الكل",
+  productNotFoundTitle: "المنتج مش موجود", productNotFoundText: "ممكن يكون اتباع أو اتشال من الكتالوج.", productBack: "ارجع للمتجر", productOriginal: "Original 100% · بالعلبة", productGalleryHint: "مرّر أو دوس الأسهم لعرض باقي الصور 📸", productSimilar: "منتجات", productSimilarAccent: "مشابهة",
+  productAvailable: "● متوفر — اطلب دلوقتي", productSizeTitle: "اختار المقاس", orderBoxTitle: "📦 بيانات التوصيل", orderHint: "املأ بياناتك وبعدين دوس تأكيد الطلب — طلبك هيتسجل عندنا فورًا وهنكلّمك للتأكيد.",
+  customerNameLabel: "الاسم بالكامل *", customerNamePlaceholder: "مثال: أحمد محمد", customerPhoneLabel: "رقم التليفون *", customerPhonePlaceholder: "01xxxxxxxxx", customerCityLabel: "المحافظة / المدينة *", customerCityPlaceholder: "مثال: المحافظة والمدينة", customerAddressLabel: "العنوان بالتفصيل *", customerAddressPlaceholder: "الشارع ورقم العمارة والعلامة المميزة", customerNotesLabel: "ملاحظات (اختياري)", customerNotesPlaceholder: "أي تفاصيل تحب تقولهالنا عن الطلب أو التوصيل",
+  orderConfirm: "✓ تأكيد الطلب", orderPaymentHint: "الدفع عند الاستلام — هنكلّمك على رقمك نأكد الطلب والتوصيل.", productFeatureOriginal: "✓ أصلي 100% بالعلبة", productFeatureDelivery: "➜ توصيل جميع المحافظات", productFeatureInspect: "◎ معاينة عند الاستلام", productServiceLine: "✓ Always Original — التوصيل متاح لجميع المحافظات",
+  relatedTitle: "منتجات", relatedAccent: "مشابهة", msgChooseSize: "اختار مقاسك الأول 👟", msgEnterName: "اكتب الاسم بالكامل ✍️", msgEnterPhone: "اكتب رقم موبايل مصري صح (11 رقم) 📱", msgEnterCity: "اكتب المحافظة / المدينة 📍", msgEnterAddress: "اكتب العنوان بالتفصيل عشان التوصيل يوصلك بسرعة 🏠", orderSubmitting: "جاري تأكيد الطلب… ⏳",
+  thankYouPrefix: "شكرًا ليك يا ", thankYouSuffix: " 🎉", thankYouSuccess: "طلبك اتسجل عندنا بنجاح ✅", thankYouContact: "هنكلّمك على رقمك في أقرب وقت نأكد التوفر ونرتّب التوصيل لباب بيتك في أي محافظة.", thankYouSound: "🔊 شغّلنا ليك رسالة الشكر الصوتية — لو الصوت ما اشتغلش، اتأكد إن صوت الموبايل شغال.", thankYouContinue: "🛍 كمّل تسوق", thankYouHome: "🏠 الرئيسية", whatsappFloat: "واتساب"
+};
+
+var SITE_CONTENT_GROUPS = [
+  { title: "التواصل", fields: [
+    { key: "whatsappNumber", label: "رقم واتساب (بصيغة دولية أو رقم مصري يبدأ بـ 01)", type: "tel" },
+    { key: "whatsappMessage", label: "رسالة واتساب الافتراضية", type: "text" },
+    { key: "whatsappFloat", label: "نص زر واتساب العائم", type: "text" }
+  ]},
+  { title: "عنوان ووصف الصفحة", fields: [
+    { key: "pageTitle", label: "عنوان الصفحة في المتصفح", type: "text" },
+    { key: "pageDescription", label: "وصف الصفحة ونتائج البحث", type: "textarea" },
+    { key: "socialDescription", label: "وصف المشاركة على الشبكات", type: "textarea" }
+  ]},
+  { title: "القائمة الرئيسية", fields: [
+    { key: "navHome", label: "الرئيسية", type: "text" }, { key: "navShop", label: "المتجر", type: "text" },
+    { key: "navRunning", label: "قسم Running", type: "text" }, { key: "navSoccer", label: "قسم Soccer", type: "text" },
+    { key: "navAbout", label: "عن البراند", type: "text" }, { key: "navContact", label: "التواصل", type: "text" }, { key: "headerShop", label: "زر المتجر في القائمة", type: "text" }
+  ]},
+  { title: "الصفحة الرئيسية — الواجهة", fields: [
+    { key: "heroPill", label: "الشارة الصغيرة", type: "text" }, { key: "heroTitle", label: "العنوان الرئيسي", type: "text" },
+    { key: "heroSubtitle", label: "السطر الثاني من العنوان", type: "text" }, { key: "heroDescription", label: "الوصف الرئيسي", type: "textarea" },
+    { key: "heroShop", label: "زر التسوق", type: "text" }, { key: "heroWhatsapp", label: "زر واتساب", type: "text" },
+    { key: "trustOriginal", label: "ميزة الثقة 1", type: "text" }, { key: "trustDelivery", label: "ميزة الثقة 2", type: "text" }, { key: "trustFollowers", label: "ميزة الثقة 3", type: "text" },
+    { key: "bestSellersKicker", label: "عنوان قسم المنتجات الصغير", type: "text" }, { key: "bestSellersTitle", label: "عنوان قسم المنتجات", type: "text" }, { key: "catalogLink", label: "رابط الكتالوج", type: "text" }, { key: "cardOriginalBadge", label: "شارة أصالة المنتج", type: "text" }
+  ]},
+  { title: "عن البراند والمميزات", fields: [
+    { key: "aboutKicker", label: "العنوان الصغير", type: "text" }, { key: "aboutTitle", label: "اسم البراند في العنوان", type: "text" },
+    { key: "aboutSubtitle", label: "السطر الفرعي", type: "text" }, { key: "aboutDescription", label: "وصف البراند", type: "textarea" },
+    { key: "featureOriginalTitle", label: "الميزة الأولى — العنوان", type: "text" }, { key: "featureOriginalText", label: "الميزة الأولى — الوصف", type: "textarea" },
+    { key: "featureDeliveryTitle", label: "الميزة الثانية — العنوان", type: "text" }, { key: "featureDeliveryText", label: "الميزة الثانية — الوصف", type: "textarea" },
+    { key: "featureSupportTitle", label: "الميزة الثالثة — العنوان", type: "text" }, { key: "featureSupportText", label: "الميزة الثالثة — الوصف", type: "textarea" }, { key: "aboutFacebook", label: "زر فيسبوك", type: "text" }
+  ]},
+  { title: "دعوة للتسوق", fields: [
+    { key: "ctaTitle", label: "عنوان الدعوة", type: "text" }, { key: "ctaAccent", label: "الكلمات المميزة في العنوان", type: "text" },
+    { key: "ctaDescription", label: "الوصف", type: "textarea" }, { key: "ctaShop", label: "زر تصفح المتجر", type: "text" }, { key: "ctaModels", label: "زر عرض الموديلات", type: "text" }
+  ]},
+  { title: "التذييل (أسفل الموقع)", fields: [
+    { key: "footerDescription", label: "وصف البراند", type: "textarea" }, { key: "footerFacebook", label: "رابط فيسبوك", type: "text" },
+    { key: "footerShopTitle", label: "عنوان قائمة التسوق", type: "text" }, { key: "footerAllProducts", label: "كل المنتجات", type: "text" },
+    { key: "footerRunning", label: "Running", type: "text" }, { key: "footerSoccer", label: "Soccer", type: "text" },
+    { key: "footerContactTitle", label: "عنوان التواصل", type: "text" }, { key: "footerHours", label: "ساعات العمل", type: "text" }, { key: "footerWhatsapp", label: "رابط واتساب", type: "text" }
+  ]},
+  { title: "صفحة المتجر والفلاتر", fields: [
+    { key: "shopKicker", label: "العنوان الصغير", type: "text" }, { key: "shopTitle", label: "عنوان المتجر", type: "text" }, { key: "shopDescription", label: "وصف المتجر", type: "textarea" },
+    { key: "shopFilters", label: "عنوان الفلاتر", type: "text" }, { key: "shopSearch", label: "بحث بالاسم", type: "text" }, { key: "shopSearchPlaceholder", label: "مثال البحث", type: "text" },
+    { key: "shopBrand", label: "البراند", type: "text" }, { key: "shopCategory", label: "الفئة", type: "text" }, { key: "shopSort", label: "الترتيب", type: "text" }, { key: "shopSize", label: "المقاس", type: "text" }, { key: "shopMaxPrice", label: "السعر الأقصى", type: "text" },
+    { key: "sortFeatured", label: "ترتيب: المميز", type: "text" }, { key: "sortPriceAsc", label: "ترتيب: الأرخص", type: "text" }, { key: "sortPriceDesc", label: "ترتيب: الأغلى", type: "text" }, { key: "sortName", label: "ترتيب: الاسم", type: "text" },
+    { key: "shopProductCount", label: "وصف عدد المنتجات", type: "text" }, { key: "shopReset", label: "إعادة تعيين الفلاتر", type: "text" }, { key: "noResultsTitle", label: "عنوان عدم وجود نتائج", type: "text" }, { key: "noResultsText", label: "وصف عدم وجود نتائج", type: "textarea" }, { key: "shopViewAll", label: "زر عرض الكل", type: "text" }
+  ]},
+  { title: "صفحة المنتج وإتمام الطلب", fields: [
+    { key: "productNotFoundTitle", label: "المنتج غير موجود — العنوان", type: "text" }, { key: "productNotFoundText", label: "المنتج غير موجود — الوصف", type: "textarea" }, { key: "productBack", label: "العودة للمتجر", type: "text" },
+    { key: "productOriginal", label: "شارة أصالة المنتج", type: "text" }, { key: "productGalleryHint", label: "تلميح معرض الصور", type: "text" }, { key: "productAvailable", label: "حالة التوفر", type: "text" }, { key: "productSizeTitle", label: "اختيار المقاس", type: "text" },
+    { key: "orderBoxTitle", label: "عنوان بيانات التوصيل", type: "text" }, { key: "orderHint", label: "تعليمات الطلب", type: "textarea" }, { key: "customerNameLabel", label: "حقل الاسم", type: "text" }, { key: "customerNamePlaceholder", label: "مثال الاسم", type: "text" },
+    { key: "customerPhoneLabel", label: "حقل التليفون", type: "text" }, { key: "customerPhonePlaceholder", label: "مثال رقم التليفون", type: "text" }, { key: "customerCityLabel", label: "حقل المحافظة/المدينة", type: "text" }, { key: "customerCityPlaceholder", label: "مثال المحافظة/المدينة", type: "text" },
+    { key: "customerAddressLabel", label: "حقل العنوان", type: "text" }, { key: "customerAddressPlaceholder", label: "مثال العنوان", type: "text" }, { key: "customerNotesLabel", label: "حقل الملاحظات", type: "text" }, { key: "customerNotesPlaceholder", label: "مثال الملاحظات", type: "text" },
+    { key: "orderConfirm", label: "زر تأكيد الطلب", type: "text" }, { key: "orderPaymentHint", label: "معلومة الدفع", type: "textarea" }, { key: "productFeatureOriginal", label: "ميزة الطلب: الأصالة", type: "text" }, { key: "productFeatureDelivery", label: "ميزة الطلب: التوصيل", type: "text" }, { key: "productFeatureInspect", label: "ميزة الطلب: المعاينة", type: "text" }, { key: "productServiceLine", label: "سطر الخدمة", type: "text" },
+    { key: "relatedTitle", label: "عنوان المنتجات المقترحة", type: "text" }, { key: "relatedAccent", label: "الكلمة المميزة للمنتجات المقترحة", type: "text" },
+    { key: "msgChooseSize", label: "رسالة اختيار المقاس", type: "text" }, { key: "msgEnterName", label: "رسالة الاسم", type: "text" }, { key: "msgEnterPhone", label: "رسالة رقم التليفون", type: "text" }, { key: "msgEnterCity", label: "رسالة المدينة", type: "text" }, { key: "msgEnterAddress", label: "رسالة العنوان", type: "text" }, { key: "orderSubmitting", label: "حالة إرسال الطلب", type: "text" }
+  ]},
+  { title: "رسالة تأكيد الطلب", fields: [
+    { key: "thankYouPrefix", label: "بداية رسالة الشكر (قبل اسم العميل)", type: "text" }, { key: "thankYouSuffix", label: "نهاية رسالة الشكر", type: "text" }, { key: "thankYouSuccess", label: "تأكيد تسجيل الطلب", type: "text" },
+    { key: "thankYouContact", label: "معلومة متابعة الطلب", type: "textarea" }, { key: "thankYouSound", label: "معلومة الصوت", type: "textarea" }, { key: "thankYouContinue", label: "زر متابعة التسوق", type: "text" }, { key: "thankYouHome", label: "زر الرئيسية", type: "text" }
+  ]}
+];
+
+function loadSiteContent(){
+  try{ var saved = JSON.parse(localStorage.getItem("ao_site_content_v1") || "{}"); return Object.assign({}, DEFAULT_SITE_CONTENT, saved && typeof saved === "object" ? saved : {}); }
+  catch(e){ return clone(DEFAULT_SITE_CONTENT); }
+}
+var SITE_CONTENT = loadSiteContent();
+function persistSiteContent(){ try{ localStorage.setItem("ao_site_content_v1", JSON.stringify(SITE_CONTENT)); }catch(e){} }
+function notifySiteContentChanged(){ if(typeof window.onSiteContentChanged === "function"){ try{ window.onSiteContentChanged(); }catch(e){ console.warn("Site content refresh:", e); } } }
+function subscribeSiteContent(){
+  if(!fbDb || window._aoSiteContentUnsub) return;
+  try{
+    window._aoSiteContentUnsub = fbDb.collection("siteSettings").doc("storefront").onSnapshot(function(snap){
+      if(!snap.exists) return;
+      var data = snap.data() || {};
+      if(data.content && typeof data.content === "object"){
+        SITE_CONTENT = Object.assign({}, DEFAULT_SITE_CONTENT, data.content);
+        persistSiteContent(); notifySiteContentChanged();
+      }
+    }, function(err){ console.warn("Firebase site settings:", err); });
+  }catch(e){ console.warn("Firebase site settings subscription:", e); }
+}
+function saveSiteContent(next){
+  if(!fbDb || !fbUser) return Promise.reject(new Error("لازم تسجل دخول الأدمن، وكمان اتصال Firebase يكون شغال، عشان تحفظ التغييرات لكل الزوار."));
+  var previous = SITE_CONTENT;
+  var clean = {};
+  Object.keys(DEFAULT_SITE_CONTENT).forEach(function(key){ clean[key] = next && next[key] != null ? String(next[key]) : DEFAULT_SITE_CONTENT[key]; });
+  SITE_CONTENT = clean; persistSiteContent(); notifySiteContentChanged();
+  return fbDb.collection("siteSettings").doc("storefront").set({ content: clean, updatedAt: new Date().toISOString(), updatedBy: fbUser.email || "" }, { merge: true }).catch(function(err){
+    SITE_CONTENT = previous; persistSiteContent(); notifySiteContentChanged(); throw err;
+  });
+}
 function persistStore(){
   try{
     localStorage.setItem("ao_categories_v2", JSON.stringify(CATEGORIES));
@@ -115,6 +239,7 @@ function initFirebase(){
     if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     fbDb = firebase.firestore();
     fbAuth = firebase.auth();
+    subscribeSiteContent();
   }catch(e){ console.warn("Firebase init failed, using local fallback:", e); fbDb = null; fbAuth = null; return; }
   fbAuth.onAuthStateChanged(function(user){
     fbUser = user || null;
@@ -309,6 +434,11 @@ function registerPushNotifications(){
 }
 
 window.AOStore = {
+  getSiteContent: function(){ return clone(SITE_CONTENT); },
+  getSiteContentValue: function(key){ return SITE_CONTENT[key] == null ? (DEFAULT_SITE_CONTENT[key] || "") : String(SITE_CONTENT[key]); },
+  getSiteContentGroups: function(){ return clone(SITE_CONTENT_GROUPS); },
+  getDefaultSiteContent: function(){ return clone(DEFAULT_SITE_CONTENT); },
+  setSiteContent: saveSiteContent,
   getCategories: function(){ return CATEGORIES; },
   getProducts: function(){ return PRODUCTS; },
   setCategories: function(v){ CATEGORIES = v; persistStore(); syncCategoriesToFirestore(); },

@@ -71,6 +71,7 @@ a{color:inherit;text-decoration:none}
 .order-toast b{color:var(--gold2)}
 .order-toast p{color:var(--mut);font-weight:600;font-size:13.5px;margin-top:2px}
 .settings-note{color:var(--mut);font-size:13px;font-weight:600;margin-top:8px;line-height:1.8}
+.content-group{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:rgba(0,0,0,.16)}.content-group summary{cursor:pointer;color:var(--gold2);font-weight:900;font-size:16px}.content-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.content-field{display:flex;flex-direction:column;gap:6px}.content-field label{font-size:13px;color:var(--mut);font-weight:800}.content-field input,.content-field textarea{width:100%;border:2px solid var(--line);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:14px;background:#0a0a0a;color:#fff;direction:auto}.content-field textarea{min-height:74px;resize:vertical}.content-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}@media(max-width:700px){.content-fields{grid-template-columns:1fr}}
 @media(max-width:700px){.var-row{grid-template-columns:1fr 92px 92px 38px}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -102,6 +103,7 @@ a{color:inherit;text-decoration:none}
     <button id="tab-products" onclick="showTab('products')">👟 إدارة المنتجات</button>
     <button id="tab-cats" onclick="showTab('cats')">🗂️ إدارة الأقسام</button>
     <button id="tab-settings" onclick="showTab('settings')">⚙️ الإعدادات</button>
+    <button id="tab-content" onclick="showTab('content')">📝 نصوص الموقع</button>
   </div>
 
   <div id="panel-products" class="hidden">
@@ -195,6 +197,15 @@ a{color:inherit;text-decoration:none}
         <button class="btn" type="submit">+ إنشاء حساب الأدمن</button>
         <div id="addAdminMsg" style="font-weight:800;font-size:13.5px;margin-top:10px;min-height:20px"></div>
       </form>
+    </div>
+  </div>
+
+  <div id="panel-content" class="hidden">
+    <div class="panel">
+      <h3>📝 نصوص الموقع وبيانات التواصل</h3>
+      <p class="settings-note">عدّل النصوص التي تظهر للزوار ثم احفظ. رقم واتساب يقبل الرقم المصري المحلي أو الصيغة الدولية؛ التعديلات تُحفظ في Firebase وتظهر لكل الزوار.</p>
+      <div id="siteContentEditor"></div>
+      <div id="siteContentStatus" role="status" class="settings-note" style="margin-top:12px"></div>
     </div>
   </div>
 
@@ -354,7 +365,7 @@ a{color:inherit;text-decoration:none}
 
   let editingCat = null;
   function showTab(t){
-    ["orders","products","cats","settings"].forEach(x=>{
+    ["orders","products","cats","settings","content"].forEach(x=>{
       document.getElementById("panel-"+x).classList.toggle("hidden", x!==t);
       document.getElementById("tab-"+x).classList.toggle("on", x===t);
     });
@@ -362,6 +373,7 @@ a{color:inherit;text-decoration:none}
     if(t==="cats") renderCatsAdmin();
     if(t==="orders") renderAdmin();
     if(t==="settings"){ refreshNotifUI(); refreshPushUI(); const ce=document.getElementById("currentAdminEmail"); if(ce) ce.textContent=(window.AO_ADMIN_USER&&window.AO_ADMIN_USER.email)||"—"; }
+    if(t==="content") renderSiteContentEditor();
     window.scrollTo({top:0,behavior:"smooth"});
   }
   function fillCatOptions(sel){
@@ -475,6 +487,46 @@ a{color:inherit;text-decoration:none}
   function resetCatForm(){ document.getElementById("catForm").reset(); editingCat=null; document.getElementById("catFormTitle").textContent="إضافة قسم جديد"; }
   function editCategory(i){ const c=AOStore.getCategories()[i]; if(!c) return; editingCat=i; document.getElementById("cf-name").value=c.name||""; document.getElementById("cf-icon").value=c.icon||""; document.getElementById("cf-desc").value=c.desc||""; document.getElementById("catFormTitle").textContent="تعديل: "+c.name; window.scrollTo({top:0,behavior:"smooth"}); }
   function deleteCategory(i){ const cats=AOStore.getCategories(); if(!confirm("حذف قسم «"+cats[i].name+"»؟ منتجاته ستصبح بدون قسم.")) return; cats.splice(i,1); AOStore.setCategories(cats); resetCatForm(); renderCatsAdmin(); renderProductsAdmin(); }
+  function renderSiteContentEditor(){
+    const host=document.getElementById("siteContentEditor");
+    if(!host||!window.AOStore||!AOStore.getSiteContentGroups)return;
+    const current=AOStore.getSiteContent();
+    const groups=AOStore.getSiteContentGroups();
+    host.innerHTML='<form id="siteContentForm">'+groups.map((group,gi)=>
+      '<details class="content-group" '+(gi===0?'open':'')+'><summary>'+esc(group.title)+'</summary><div class="content-fields">'+group.fields.map(field=>{
+        const value=current[field.key] == null ? '' : String(current[field.key]);
+        const escaped=esc(value);
+        const control=field.type==='textarea'
+          ? '<textarea data-site-content-key="'+esc(field.key)+'" rows="3">'+escaped+'</textarea>'
+          : '<input data-site-content-key="'+esc(field.key)+'" type="'+(field.type==='tel'?'tel':'text')+'" value="'+escaped+'" '+(field.type==='tel'?'inputmode="tel" dir="ltr" placeholder="201xxxxxxxxx أو 01xxxxxxxxx"':'')+'>';
+        return '<div class="content-field"><label>'+esc(field.label)+'</label>'+control+'</div>';
+      }).join('')+'</div></details>'
+    ).join('')+'<div class="content-actions"><button class="btn" type="submit" id="saveSiteContentBtn">💾 حفظ التعديلات</button><button class="btn ghost" type="button" id="resetSiteContentBtn">إرجاع النصوص الافتراضية</button></div></form>';
+    const form=document.getElementById("siteContentForm");
+    form.addEventListener("submit",async function(e){
+      e.preventDefault();
+      const status=document.getElementById("siteContentStatus"), btn=document.getElementById("saveSiteContentBtn");
+      const next=AOStore.getSiteContent();
+      host.querySelectorAll("[data-site-content-key]").forEach(el=>{next[el.getAttribute("data-site-content-key")]=el.value.trim();});
+      let phone=String(next.whatsappNumber||"").replace(/\D/g,"");
+      if(phone.indexOf("00")===0)phone=phone.slice(2);
+      if(phone.indexOf("0")===0)phone="20"+phone.slice(1);
+      if(phone.length===10&&phone.charAt(0)==="1")phone="20"+phone;
+      if(phone.length<10||phone.length>15){status.style.color="#f87171";status.textContent="اكتب رقم واتساب صحيحًا مع مفتاح الدولة أو رقم مصري يبدأ بـ 01.";return;}
+      next.whatsappNumber=phone;
+      if(btn)btn.disabled=true;
+      status.style.color="var(--gold2)";status.textContent="جاري حفظ النصوص ورقم واتساب…";
+      try{await AOStore.setSiteContent(next);status.style.color="#4ade80";status.textContent="تم الحفظ ✓ النصوص ورقم واتساب اتحدثوا لكل زوار الموقع.";}
+      catch(err){status.style.color="#f87171";status.textContent="ماقدرناش نحفظ التغييرات: "+((err&&err.message)||err)+" — تأكد من اتصال Firebase وقواعد Firestore لمجموعة siteSettings.";}
+      finally{if(btn)btn.disabled=false;}
+    });
+    document.getElementById("resetSiteContentBtn").addEventListener("click",function(){
+      if(!confirm("ترجع كل نصوص الموقع ورقم واتساب للقيم الافتراضية؟"))return;
+      const defaults=AOStore.getDefaultSiteContent();
+      host.querySelectorAll("[data-site-content-key]").forEach(el=>{const key=el.getAttribute("data-site-content-key");el.value=defaults[key]||"";});
+      document.getElementById("siteContentStatus").textContent="دي قيم افتراضية للمعاينة فقط — اضغط حفظ التعديلات لتطبيقها.";
+    });
+  }
   function renderAllAdmin(){ renderAdmin(); renderProductsAdmin(); renderCatsAdmin(); }
   document.getElementById("prodForm").addEventListener("submit", async e=>{
     e.preventDefault();
@@ -601,14 +653,7 @@ a{color:inherit;text-decoration:none}
     try { await AOStore.signIn(email, pass); msg.textContent = ""; }
     catch(err){ msg.textContent = "تعذّر الدخول: " + (err.message || err.code || err); }
   });
-  setTimeout(() => {
-    if(window.AO_ADMIN_USER) return;
-    if(document.getElementById("adminLogin").classList.contains("hidden") === false && typeof firebase === "undefined"){
-      document.getElementById("adminLogin").classList.add("hidden");
-      document.getElementById("adminApp").classList.remove("hidden");
-      renderAdmin(); renderProductsAdmin(); renderCatsAdmin();
-    }
-  }, 4000);
+  // Fail closed: if Firebase/Auth is unavailable, keep the admin UI behind login.
   renderAdmin(); renderProductsAdmin(); renderCatsAdmin();
 </script>
 </body>

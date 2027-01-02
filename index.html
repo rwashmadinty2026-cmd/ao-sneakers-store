@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Always Original | AO Sneakers Store — أحذية أصلية 100%</title>
-<meta name="description" content="Always Original (AO) Sneakers Store في الهرم، الجيزة. أحذية أصلية 100% بالعلبة من Nike وAdidas وPuma وUnder Armour وNew Balance. توصيل لجميع المحافظات وطلب مباشر من الموقع.">
+<meta id="siteMetaDescription" name="description" content="Always Original (AO) Sneakers Store. أحذية أصلية 100% بالعلبة من Nike وAdidas وPuma وUnder Armour وNew Balance. توصيل لجميع المحافظات وطلب مباشر من الموقع.">
 <meta property="og:title" content="Always Original — AO Sneakers Store">
-<meta property="og:description" content="Not Just Sneakers… It's a Lifestyle · Original Pieces Only · Minimal · Clean · Premium">
+<meta id="siteOgDescription" property="og:description" content="Not Just Sneakers… It's a Lifestyle · Original Pieces Only · Minimal · Clean · Premium">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="shortcut icon" type="image/png" href="/favicon.png">
@@ -39,6 +39,7 @@ nav.main a:hover{color:var(--gold)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn.wa{background:#25d366}
 .btn.sm{padding:9px 18px;font-size:13px}
+.wa-float{position:fixed;z-index:90;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;padding:12px 17px;border-radius:999px;background:#25d366;color:#041b0b;font-weight:900;box-shadow:0 12px 32px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22)}.wa-float:hover{background:#36e277;transform:translateY(-2px)}.wa-float .wa-icon{font-size:21px;line-height:1}
 /* Preloader */
 #preloader{position:fixed;inset:0;z-index:200;background:radial-gradient(700px 420px at 80% -10%,rgba(201,162,39,.16) 0%,transparent 60%),radial-gradient(600px 400px at 10% 110%,rgba(201,162,39,.10) 0%,transparent 55%),#0a0a0a;display:grid;place-items:center;transition:opacity .65s ease,visibility .65s}
 #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
@@ -229,20 +230,20 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:transpa
 <header><div class="wrap hrow">
 <a class="logo" href="#/"><span class="ao">A<b>O</b></span><span class="lt"><b>ALWAYS <span>ORIGINAL</span></b><small>SNEAKERS STORE</small></span></a>
 <nav class="main">
-<a href="#/">الرئيسية</a><a href="#/shop">المتجر</a><a href="#/shop?category=Running">Running</a><a href="#/shop?category=Soccer">Soccer</a><a href="#/" onclick="setTimeout(()=>document.getElementById('about')?.scrollIntoView(),60)">عن البراند</a><a href="#/" onclick="setTimeout(()=>document.getElementById('contact')?.scrollIntoView(),60)">تواصل معانا</a>
+<a href="#/" data-copy-key="navHome">الرئيسية</a><a href="#/shop" data-copy-key="navShop">المتجر</a><a href="#/shop?category=Running" data-copy-key="navRunning">Running</a><a href="#/shop?category=Soccer" data-copy-key="navSoccer">Soccer</a><a href="#/" data-copy-key="navAbout" onclick="setTimeout(()=>document.getElementById('about')?.scrollIntoView(),60)">عن البراند</a><a href="#/" data-copy-key="navContact" onclick="setTimeout(()=>document.getElementById('contact')?.scrollIntoView(),60)">تواصل معانا</a>
 </nav>
-<a class="btn sm" href="#/shop">المتجر</a>
+<a class="btn sm" href="#/shop" data-copy-key="headerShop">المتجر</a>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap">
+<footer><div class="wrap" id="siteFooterContent">
 <div class="fgrid">
 <div>
 <a class="logo" href="#/"><span class="ao">A<b>O</b></span><span class="lt"><b>ALWAYS <span>ORIGINAL</span></b><small>SNEAKERS STORE</small></span></a>
-<p>Not Just Sneakers… It's a Lifestyle. قطع أصلية فقط — Minimal · Clean · Premium. موجودين في الهرم، الجيزة، وبنوصل لجميع المحافظات.</p>
+<p>Not Just Sneakers… It's a Lifestyle. قطع أصلية فقط — Minimal · Clean · Premium. توصيل لجميع المحافظات.</p>
 <p><a class="more" href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">صفحتنا على فيسبوك</a> · <a class="more" href="https://linktr.ee/Alwaysoriginal" target="_blank" rel="noreferrer">Linktree</a></p>
 </div>
 <div><h4>تسوق</h4><ul><li><a href="#/shop">كل المنتجات</a></li><li><a href="#/shop?category=Running">Running</a></li><li><a href="#/shop?category=Soccer">Soccer</a></li></ul></div>
-<div><h4>تواصل</h4><ul><li>الهرم، الجيزة — مصر</li><li>مفتوح يومياً</li><li><a href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">فيسبوك</a></li></ul></div>
+<div><h4>تواصل</h4><ul><li>توصيل لجميع المحافظات</li><li>مفتوح يومياً</li><li><a href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">فيسبوك</a></li></ul></div>
 </div>
 </div>
 <div class="omarx-bar">
@@ -256,6 +257,7 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:transpa
   </div>
 </div>
 </footer>
+<a class="wa-float" data-wa-link href="https://wa.me/201110141818" target="_blank" rel="noreferrer" aria-label="واتساب"><span class="wa-icon" aria-hidden="true">◉</span><span data-copy-key="whatsappFloat">واتساب</span></a>
 <audio id="thankYouAudio" preload="auto" playsinline><source src="/thank-you.mp3" type="audio/mpeg"><source src="/thank-you.ogg" type="audio/ogg"><source src="/thank-you.wav" type="audio/wav"></audio>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -285,28 +287,52 @@ function fmt(n){return n.toLocaleString("en-US")+" ج.م"}
 function variantPrice(p,size){var pr=p.price;try{if(p.variants&&p.variants.length){var v=p.variants.filter(function(x){return String(x.name)===String(size)})[0];if(v)pr=v.price;}}catch(e){}return pr}
 function playThankYou(){try{var a=document.getElementById("thankYouAudio");if(!a){a=new Audio("/thank-you.mp3");}a.currentTime=0;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){try{a.src="/thank-you.ogg";a.currentTime=0;a.play().catch(function(){});}catch(e){}});}catch(e){console.warn("thank-you sound",e)}}
 function escHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function card(p){var n=(p.images&&p.images.length)||1;return '<a class="card" href="#/product/'+p.id+'"><div class="im"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">Original 100%</span>'+(n>1?'<span class="imgs-badge">📸 '+n+' صور</span>':'')+'</div><div class="bd"><div class="meta"><b>'+p.brand+'</b><span>'+p.category+'</span></div><h3>'+p.name+'</h3><div class="cw">'+p.colorway+' · مقاسات '+p.sizes.join(" - ")+'</div><div class="price">'+fmt(p.price)+(p.oldPrice?'<s>'+fmt(p.oldPrice)+'</s>':'')+'</div><div class="view">عرض المنتج ←</div></div></a>'}
+function cleanSiteText(s){var hill="\u0627\u0644\u0647\u0631\u0645",region="(?:\\u0627\\u0644)?\\u062c\\u064a\\u0632[\\u0629\\u0647]";var place=new RegExp("(?:من\\s+)?(?:قلب\\s+)?(?:في\\s+)?"+hill+"(?:\\s*[،,]?\\s*(?:في\\s+)?"+region+")?","gi");var english=new RegExp("\\b(?:\\x47\\x69\\x7a\\x61|\\x50\\x79\\x72\\x61\\x6d\\x69\\x64\\x73?)\\b","gi");return String(s==null?"":s).replace(place,"").replace(new RegExp("(?:في\\s+)?"+region,"gi"),"").replace(english,"").replace(/\s{2,}/g," ").replace(/\s+([،,.;!?])/g,"$1").trim();}
+function siteValue(key){return cleanSiteText(window.AOStore&&AOStore.getSiteContentValue?AOStore.getSiteContentValue(key):"");}
+function T(key){return escHtml(siteValue(key));}
+function whatsappDigits(){var d=String(siteValue("whatsappNumber")||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);if(d.indexOf("0")===0)d="20"+d.slice(1);if(d.length===10&&d.charAt(0)==="1")d="20"+d;return d;}
+function whatsappHref(message){var d=whatsappDigits();return d.length>=10&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent(message||siteValue("whatsappMessage")):"https://wa.me/?text="+encodeURIComponent(message||siteValue("whatsappMessage"));}
+function renderSiteFooter(){
+var footer=document.getElementById("siteFooterContent");if(!footer)return;
+    footer.innerHTML='<div class="fgrid"><div>'
++'<a class="logo" href="#/"><span class="ao">A<b>O</b></span><span class="lt"><b>ALWAYS <span>ORIGINAL</span></b><small>SNEAKERS STORE</small></span></a>'
++'<p>'+T("footerDescription")+'</p>'
++'<p><a class="more" href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">'+T("footerFacebook")+'</a> · <a class="more" href="https://linktr.ee/Alwaysoriginal" target="_blank" rel="noreferrer">Linktree</a></p>'
++'</div><div><h4>'+T("footerShopTitle")+'</h4><ul><li><a href="#/shop">'+T("footerAllProducts")+'</a></li><li><a href="#/shop?category=Running">'+T("footerRunning")+'</a></li><li><a href="#/shop?category=Soccer">'+T("footerSoccer")+'</a></li></ul></div>'
++'<div><h4>'+T("footerContactTitle")+'</h4><ul><li>'+T("footerHours")+'</li><li><a href="'+escHtml(whatsappHref())+'" target="_blank" rel="noreferrer">'+T("footerWhatsapp")+' · <span dir="ltr">+'+escHtml(whatsappDigits())+'</span></a></li><li><a href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">'+T("footerFacebook")+'</a></li></ul></div>'
++'</div>';
+}
+function applySiteContent(){
+var title=siteValue("pageTitle"), desc=siteValue("pageDescription"), social=siteValue("socialDescription");
+if(title)document.title=title;
+var meta=document.getElementById("siteMetaDescription");if(meta)meta.setAttribute("content",desc);
+var og=document.getElementById("siteOgDescription");if(og)og.setAttribute("content",social);
+document.querySelectorAll("[data-copy-key]").forEach(function(el){el.textContent=siteValue(el.getAttribute("data-copy-key"));});
+document.querySelectorAll("[data-wa-link]").forEach(function(el){el.href=whatsappHref();});
+renderSiteFooter();
+}
+function card(p){var n=(p.images&&p.images.length)||1;return '<a class="card" href="#/product/'+p.id+'"><div class="im"><img loading="lazy" src="'+p.image+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">'+T("cardOriginalBadge")+'</span>'+(n>1?'<span class="imgs-badge">📸 '+n+' صور</span>':'')+'</div><div class="bd"><div class="meta"><b>'+p.brand+'</b><span>'+p.category+'</span></div><h3>'+p.name+'</h3><div class="cw">'+p.colorway+' · مقاسات '+p.sizes.join(" - ")+'</div><div class="price">'+fmt(p.price)+(p.oldPrice?'<s>'+fmt(p.oldPrice)+'</s>':'')+'</div><div class="view">عرض المنتج ←</div></div></a>'}
 function home(){
 var feat=PRODUCTS.filter(function(p){return p.featured}).slice(0,4);
 var brands=BRANDS.map(function(b){return "<span>"+b.toUpperCase()+"<i>·</i></span>"}).join("");
 return '<section class="hero"><video class="bg desk" autoplay muted loop playsinline poster="/hero-poster.jpg" preload="auto" aria-label="Always Original hero video"><source src="/hero.mp4" type="video/mp4"></video><video class="mob" autoplay muted loop playsinline poster="/hero-mobile-poster.jpg" preload="auto" aria-label="Always Original hero video"><source src="/hero-mobile.mp4" type="video/mp4"></video><img class="bg" src="'+U("photo-1542291026-7eec264c27ff",1600)+'" alt="" style="z-index:-1"><div class="shade"></div><div class="wrap"><div class="in">'
-+'<span class="pill">✦ AO · ALWAYS ORIGINAL · SNEAKERS STORE</span>'
-+'<h1>Not Just Sneakers…<span class="g">It\'s a Lifestyle</span></h1>'
-+'<p>أحذية أصلية 100% بالعلبة من Nike وAdidas وPuma وUnder Armour وNew Balance. Minimal · Clean · Premium — من الهرم، الجيزة، لباب بيتك في أي محافظة.</p>'
-+'<div class="ctas"><a class="btn" href="#/shop">🛍 تسوق دلوقتي</a><a class="btn ghost" href="https://linktr.ee/Alwaysoriginal" target="_blank" rel="noreferrer">📲 تواصل معنا</a></div>'
-+'<div class="trust"><span>أصلي 100% بالعلبة</span><span>توصيل جميع المحافظات</span><span>+144K متابع على فيسبوك</span></div>'
++'<span class="pill">'+T("heroPill")+'</span>'
++'<h1>'+T("heroTitle")+'<span class="g">'+T("heroSubtitle")+'</span></h1>'
++'<p>'+T("heroDescription")+'</p>'
++'<div class="ctas"><a class="btn" href="#/shop">'+T("heroShop")+'</a><a class="btn ghost" data-wa-link href="'+escHtml(whatsappHref())+'" target="_blank" rel="noreferrer">'+T("heroWhatsapp")+'</a></div>'
++'<div class="trust"><span>'+T("trustOriginal")+'</span><span>'+T("trustDelivery")+'</span><span>'+T("trustFollowers")+'</span></div>'
 +'</div></div></section>'
 +'<div class="marquee"><div class="mtrack"><div style="display:flex">'+brands+'</div><div style="display:flex">'+brands+'</div></div></div>'
-+'<section style="padding-top:0"><div class="wrap"><div class="headrow"><div><div class="kicker">BEST SELLERS</div><h2>الأكثر طلباً</h2></div><a class="more" href="#/shop">الكتالوج كامل ←</a></div>'
++'<section style="padding-top:0"><div class="wrap"><div class="headrow"><div><div class="kicker">'+T("bestSellersKicker")+'</div><h2>'+T("bestSellersTitle")+'</h2></div><a class="more" href="#/shop">'+T("catalogLink")+'</a></div>'
 +'<div class="grid">'+feat.map(card).join("")+'</div></div></section>'
 +'<section class="about" id="about"><div class="wrap grid2">'
 +'<div class="bigao"><div class="ao">A<b>O</b></div><div class="nm">ALWAYS <span>ORIGINAL</span></div><div class="sb">— SNEAKERS STORE —</div></div>'
-+'<div><div class="kicker">ABOUT AO</div><h2>Always Original<span style="display:block;color:var(--gold);font-style:italic;font-size:.72em">مش مجرد محل… أسلوب حياة</span></h2>'
-+'<p>من قلب الهرم في الجيزة، بنقدّم لك أحذية أصلية 100% من أكبر البراندات العالمية — Nike، Adidas، Puma، Under Armour وNew Balance — بالعلبة وبأعلى جودة. فلسفتنا بسيطة: Minimal · Clean · Premium.</p>'
-+'<div class="feats"><div class="feat"><div class="ic">✓</div><b>أصلي 100%</b><p>قطع أصلية بالعلبة فقط، بدون أي تقليد</p></div><div class="feat"><div class="ic">➜</div><b>جميع المحافظات</b><p>توصيل لباب البيت في أي محافظة</p></div><div class="feat"><div class="ic">◎</div><b>الهرم، جيزة</b><p>استلم طلبك من فرعنا أو عند باب البيت</p></div></div>'
-+'<p style="margin-top:24px"><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">تابعنا على فيسبوك</a></p>'
++'<div><div class="kicker">'+T("aboutKicker")+'</div><h2>'+T("aboutTitle")+'<span style="display:block;color:var(--gold);font-style:italic;font-size:.72em">'+T("aboutSubtitle")+'</span></h2>'
++'<p>'+T("aboutDescription")+'</p>'
++'<div class="feats"><div class="feat"><div class="ic">✓</div><b>'+T("featureOriginalTitle")+'</b><p>'+T("featureOriginalText")+'</p></div><div class="feat"><div class="ic">➜</div><b>'+T("featureDeliveryTitle")+'</b><p>'+T("featureDeliveryText")+'</p></div><div class="feat"><div class="ic">◎</div><b>'+T("featureSupportTitle")+'</b><p>'+T("featureSupportText")+'</p></div></div>'
++'<p style="margin-top:24px"><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">'+T("aboutFacebook")+'</a></p>'
 +'</div></div></section>'
-+'<section class="cta" id="contact"><div class="wrap"><h2>جاهز تلاقي <span style="color:var(--gold);font-style:italic">مقاسك الأصلي؟</span></h2><p>اختار الموديل والمقاس، املأ بياناتك، وأكّد الطلب في ثواني — وهنكلّمك نأكد التوفر والسعر والتوصيل لباب بيتك في أي محافظة.</p><div class="ctas" style="justify-content:center"><a class="btn" href="#/shop">🛍 تصفح المتجر</a><a class="btn ghost" href="#/shop">👟 شوف الموديلات</a></div></div></section>';
++'<section class="cta" id="contact"><div class="wrap"><h2>'+T("ctaTitle")+' <span style="color:var(--gold);font-style:italic">'+T("ctaAccent")+'</span></h2><p>'+T("ctaDescription")+'</p><div class="ctas" style="justify-content:center"><a class="btn" href="#/shop">'+T("ctaShop")+'</a><a class="btn ghost" href="#/shop">'+T("ctaModels")+'</a></div></div></section>';
 }
 var F={q:"",brand:"الكل",category:"الكل",size:null,max:10000,sort:"featured"};
 function shop(params){
@@ -327,21 +353,21 @@ if(F.sort==="featured")list.sort(function(a,b){return (b.featured?1:0)-(a.featur
 var bopt='<option>الكل</option>'+BRANDS.map(function(b){return '<option'+(F.brand===b?' selected':'')+'>'+b+'</option>'}).join("");
 var catNames=(window.AOStore&&AOStore.getCategories&&AOStore.getCategories().length)?AOStore.getCategories().map(function(c){return c.name}):["Running","Soccer"];
 var copt='<option'+(F.category==="الكل"?' selected':'')+'>الكل</option>'+catNames.map(function(c){return '<option'+(F.category===c?' selected':'')+'>'+c+'</option>'}).join("");
-var sopt=[["featured","الأكثر تميزاً"],["price-asc","السعر: من الأقل"],["price-desc","السعر: من الأعلى"],["name","الاسم أبجدياً"]].map(function(o){return '<option value="'+o[0]+'"'+(F.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("");
+var sopt=[["featured",T("sortFeatured")],["price-asc",T("sortPriceAsc")],["price-desc",T("sortPriceDesc")],["name",T("sortName")]].map(function(o){return '<option value="'+o[0]+'"'+(F.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join("");
 var szs='<button class="sz'+(F.size===null?' on':'')+'" onclick="setSize(null)">الكل</button>'+ALL_SIZES.map(function(s){return '<button class="sz'+(F.size===s?' on':'')+'" onclick="setSize('+s+')">'+s+'</button>'}).join("");
-return '<div class="shophead"><div class="wrap"><div class="kicker">AO CATALOG</div><h1 style="font-size:44px">المتجر <span style="color:var(--gold);font-style:italic">الأصلي</span></h1><p>كل القطع أصلية 100% وبالعلبة. صفّي حسب البراند أو الفئة أو المقاس، واطلب مقاسك مباشرة من صفحة المنتج.</p></div></div>'
-+'<section style="padding-top:0"><div class="wrap"><div class="filters"><b style="font-size:17px">⚙ بحث وتصفية</b>'
+return '<div class="shophead"><div class="wrap"><div class="kicker">'+T("shopKicker")+'</div><h1 style="font-size:44px">'+T("shopTitle")+'</h1><p>'+T("shopDescription")+'</p></div></div>'
++'<section style="padding-top:0"><div class="wrap"><div class="filters"><b style="font-size:17px">'+T("shopFilters")+'</b>'
 +'<div class="fgrid2" style="margin-top:16px">'
-+'<label class="fl">بحث بالاسم<input id="fq" value="'+F.q.replace(/"/g,'&quot;')+'" placeholder="مثال: Air Max" oninput="F.q=this.value;rerenderShop()"></label>'
-+'<label class="fl">البراند<select onchange="F.brand=this.value;rerenderShop()">'+bopt+'</select></label>'
-+'<label class="fl">الفئة<select onchange="F.category=this.value;rerenderShop()">'+copt+'</select></label>'
-+'<label class="fl">الترتيب<select onchange="F.sort=this.value;rerenderShop()">'+sopt+'</select></label>'
++'<label class="fl">'+T("shopSearch")+'<input id="fq" value="'+F.q.replace(/"/g,'&quot;')+'" placeholder="'+T("shopSearchPlaceholder")+'" oninput="F.q=this.value;rerenderShop()"></label>'
++'<label class="fl">'+T("shopBrand")+'<select onchange="F.brand=this.value;rerenderShop()">'+bopt+'</select></label>'
++'<label class="fl">'+T("shopCategory")+'<select onchange="F.category=this.value;rerenderShop()">'+copt+'</select></label>'
++'<label class="fl">'+T("shopSort")+'<select onchange="F.sort=this.value;rerenderShop()">'+sopt+'</select></label>'
 +'</div><div class="fgrid2" style="margin-top:18px">'
-+'<div><span style="font-size:13px;color:var(--mut);font-weight:800">المقاس</span><div class="sizes">'+szs+'</div></div>'
-+'<div><span style="font-size:13px;color:var(--mut);font-weight:800">أقصى سعر: <span style="color:var(--gold)" id="maxlbl">'+fmt(F.max)+'</span></span><input type="range" min="2500" max="10000" step="250" value="'+F.max+'" oninput="F.max=+this.value;document.getElementById(\'maxlbl\').textContent=fmt(F.max);rerenderShop(true)"></div>'
++'<div><span style="font-size:13px;color:var(--mut);font-weight:800">'+T("shopSize")+'</span><div class="sizes">'+szs+'</div></div>'
++'<div><span style="font-size:13px;color:var(--mut);font-weight:800">'+T("shopMaxPrice")+' <span style="color:var(--gold)" id="maxlbl">'+fmt(F.max)+'</span></span><input type="range" min="2500" max="10000" step="250" value="'+F.max+'" oninput="F.max=+this.value;document.getElementById(\'maxlbl\').textContent=fmt(F.max);rerenderShop(true)"></div>'
 +'</div></div>'
-+'<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:22px"><span style="color:var(--mut)"><b style="color:var(--gold)">'+list.length+'</b> منتج متاح</span><button class="sz" onclick="resetF()">إعادة تعيين الفلاتر</button></div>'
-+(list.length?'<div class="grid">'+list.map(card).join("")+'</div>':'<div style="text-align:center;padding:70px 0"><h2 style="font-size:24px">لا توجد نتائج مطابقة</h2><p style="color:var(--mut);margin-top:8px">جرّب توسّع نطاق السعر أو شيل فلتر المقاس.</p><button class="btn" style="margin-top:18px" onclick="resetF()">عرض الكل</button></div>')
++'<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:22px"><span style="color:var(--mut)"><b style="color:var(--gold)">'+list.length+'</b> '+T("shopProductCount")+'</span><button class="sz" onclick="resetF()">'+T("shopReset")+'</button></div>'
++(list.length?'<div class="grid">'+list.map(card).join("")+'</div>':'<div style="text-align:center;padding:70px 0"><h2 style="font-size:24px">'+T("noResultsTitle")+'</h2><p style="color:var(--mut);margin-top:8px">'+T("noResultsText")+'</p><button class="btn" style="margin-top:18px" onclick="resetF()">'+T("shopViewAll")+'</button></div>')
 +'</div></section>';
 }
 function setSize(s){F.size=(F.size===s?null:s);rerenderShop()}
@@ -350,35 +376,35 @@ function rerenderShop(keepFocus){var q=document.getElementById("fq");var pos=q?q
 var SEL=null;
 function product(id){
 var p=null;PRODUCTS.forEach(function(x){if(x.id===id)p=x});
-if(!p)return '<section style="text-align:center;padding:90px 20px"><h2>المنتج مش موجود</h2><p style="color:var(--mut);margin:12px 0 22px">ممكن يكون اتباع أو اتشال من الكتالوج.</p><a class="btn" href="#/shop">ارجع للمتجر</a></section>';
+if(!p)return '<section style="text-align:center;padding:90px 20px"><h2>'+T("productNotFoundTitle")+'</h2><p style="color:var(--mut);margin:12px 0 22px">'+T("productNotFoundText")+'</p><a class="btn" href="#/shop">'+T("productBack")+'</a></section>';
 SEL=null;
 var rel=PRODUCTS.filter(function(x){return x.id!==p.id&&(x.category===p.category||x.brand===p.brand)}).slice(0,4);
 var szs=p.sizes.map(function(s){return '<button class="szbig" data-s="'+s+'" onclick="pickSize('+s+',this)">'+s+'</button>'}).join("");
 var imgs=(p.images&&p.images.length?p.images:[p.image]);
-var galMain='<div class="im gal"><img id="galMain" src="'+imgs[0]+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">Original 100% · بالعلبة</span>'+(imgs.length>1?'<button type="button" class="gal-nav prev" onclick="galStep(-1)" aria-label="الصورة السابقة">›</button><button type="button" class="gal-nav next" onclick="galStep(1)" aria-label="الصورة التالية">‹</button><span class="gal-count" id="galCount">1 / '+imgs.length+'</span>':'')+'</div>';
-var galThumbs=imgs.length>1?'<div class="gal-thumbs" id="galThumbs">'+imgs.map(function(src,i){return '<button type="button" class="gal-thumb'+(i===0?' on':'')+'" data-i="'+i+'" onclick="galGo('+i+')" aria-label="صورة '+(i+1)+'"><img loading="lazy" src="'+src+'" alt=""></button>'}).join("")+'</div><p class="gal-hint">مرّر أو دوس الأسهم لعرض باقي الصور 📸</p>':"";
+var galMain='<div class="im gal"><img id="galMain" src="'+imgs[0]+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">⚡ '+p.badge+'</span>':'')+'<span class="orig">'+T("productOriginal")+'</span>'+(imgs.length>1?'<button type="button" class="gal-nav prev" onclick="galStep(-1)" aria-label="الصورة السابقة">›</button><button type="button" class="gal-nav next" onclick="galStep(1)" aria-label="الصورة التالية">‹</button><span class="gal-count" id="galCount">1 / '+imgs.length+'</span>':'')+'</div>';
+var galThumbs=imgs.length>1?'<div class="gal-thumbs" id="galThumbs">'+imgs.map(function(src,i){return '<button type="button" class="gal-thumb'+(i===0?' on':'')+'" data-i="'+i+'" onclick="galGo('+i+')" aria-label="صورة '+(i+1)+'"><img loading="lazy" src="'+src+'" alt=""></button>'}).join("")+'</div><p class="gal-hint">'+T("productGalleryHint")+'</p>':"";
 window._galImgs=imgs;window._galIdx=0;
 return '<div class="wrap"><div style="padding-top:26px"><a class="back" href="#/shop">→ رجوع للمتجر</a>'
 +'<div class="pd"><div>'+galMain+galThumbs+'</div>'
 +'<div><div class="meta" style="font-size:12px"><b>'+p.brand+'</b><span>'+p.category+'</span><span style="color:var(--mut)">'+p.colorway+'</span></div>'
 +'<h1>'+p.name+'</h1><div class="bigprice">'+fmt(p.price)+(p.oldPrice?'<s>'+fmt(p.oldPrice)+'</s>':'')+'</div>'
-+'<div class="avail">● متوفر — اطلب دلوقتي</div><p class="desc">'+p.desc+'</p>'
-+'<h3 style="margin-top:24px;font-weight:900">اختار المقاس <span id="selLbl" style="color:var(--gold);font-size:14px"></span></h3>'
++'<div class="avail">'+T("productAvailable")+'</div><p class="desc">'+escHtml(cleanSiteText(p.desc||""))+'</p>'
++'<h3 style="margin-top:24px;font-weight:900">'+T("productSizeTitle")+' <span id="selLbl" style="color:var(--gold);font-size:14px"></span></h3>'
 +'<div class="sizes" style="gap:10px">'+szs+'</div><div class="err" id="perr"></div>'
-+'<div class="of-box"><h3>📦 بيانات التوصيل</h3><p class="hint">املأ بياناتك وبعدين دوس تأكيد الطلب — طلبك هيتسجل عندنا فورًا وهنكلّمك للتأكيد.</p>'
++'<div class="of-box"><h3>'+T("orderBoxTitle")+'</h3><p class="hint">'+T("orderHint")+'</p>'
 +'<div class="of-grid">'
-+'<div class="of-field"><label>الاسم بالكامل *</label><input id="ofName" placeholder="مثال: أحمد محمد" autocomplete="name"></div>'
-+'<div class="of-field"><label>رقم التليفون *</label><input id="ofPhone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:left"></div>'
-+'<div class="of-field"><label>المحافظة / المدينة *</label><input id="ofCity" placeholder="القاهرة — مدينة نصر" autocomplete="address-level2"></div>'
-+'<div class="of-field"><label>العنوان بالتفصيل *</label><input id="ofAddr" placeholder="الشارع ورقم العمارة والعلامة المميزة" autocomplete="street-address"></div>'
-+'<div class="of-field of-full"><label>ملاحظات (اختياري)</label><textarea id="ofNotes" rows="2" placeholder="أي تفاصيل تحب تقولهالنا عن الطلب أو التوصيل"></textarea></div>'
++'<div class="of-field"><label>'+T("customerNameLabel")+'</label><input id="ofName" placeholder="'+T("customerNamePlaceholder")+'" autocomplete="name"></div>'
++'<div class="of-field"><label>'+T("customerPhoneLabel")+'</label><input id="ofPhone" placeholder="'+T("customerPhonePlaceholder")+'" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:left"></div>'
++'<div class="of-field"><label>'+T("customerCityLabel")+'</label><input id="ofCity" placeholder="'+T("customerCityPlaceholder")+'" autocomplete="address-level2"></div>'
++'<div class="of-field"><label>'+T("customerAddressLabel")+'</label><input id="ofAddr" placeholder="'+T("customerAddressPlaceholder")+'" autocomplete="street-address"></div>'
++'<div class="of-field of-full"><label>'+T("customerNotesLabel")+'</label><textarea id="ofNotes" rows="2" placeholder="'+T("customerNotesPlaceholder")+'"></textarea></div>'
 +'</div><div class="err" id="oferr"></div>'
-+'<button class="btn" style="margin-top:16px;font-size:17px;padding:15px 34px;width:100%;justify-content:center" onclick="confirmOrder(\''+p.id+'\')" id="confirmBtn">✓ تأكيد الطلب</button>'
-+'<p style="font-size:12px;color:#71717a;margin-top:10px">الدفع عند الاستلام — هنكلّمك على رقمك نأكد الطلب والتوصيل.</p></div>'
-+'<div class="pdfeats"><div>✓ أصلي 100% بالعلبة</div><div>➜ توصيل جميع المحافظات</div><div>◎ معاينة عند الاستلام</div></div>'
-+'<p style="margin-top:16px;font-size:13px;color:var(--mut)">✓ Always Original — الهرم، الجيزة · مفتوح يومياً</p>'
++'<button class="btn" style="margin-top:16px;font-size:17px;padding:15px 34px;width:100%;justify-content:center" onclick="confirmOrder(\''+p.id+'\')" id="confirmBtn">'+T("orderConfirm")+'</button>'
++'<p style="font-size:12px;color:#71717a;margin-top:10px">'+T("orderPaymentHint")+'</p></div>'
++'<div class="pdfeats"><div>'+T("productFeatureOriginal")+'</div><div>'+T("productFeatureDelivery")+'</div><div>'+T("productFeatureInspect")+'</div></div>'
++'<p style="margin-top:16px;font-size:13px;color:var(--mut)">'+T("productServiceLine")+'</p>'
 +'</div></div>'
-+(rel.length?'<h2 style="font-size:28px;margin-bottom:6px">منتجات <span style="color:var(--gold)">مشابهة</span></h2><div class="grid" style="margin-top:18px;padding-bottom:60px">'+rel.map(card).join("")+'</div>':'')
++(rel.length?'<h2 style="font-size:28px;margin-bottom:6px">'+T("relatedTitle")+' <span style="color:var(--gold)">'+T("relatedAccent")+'</span></h2><div class="grid" style="margin-top:18px;padding-bottom:60px">'+rel.map(card).join("")+'</div>':'')
 +'</div>';
 }
 function pickSize(s,el){SEL=s;document.querySelectorAll(".szbig").forEach(function(b){b.classList.remove("on")});el.classList.add("on");document.getElementById("selLbl").textContent="— المختار: "+s;document.getElementById("perr").textContent=""}
@@ -386,7 +412,7 @@ function galGo(i){var imgs=window._galImgs||[];if(!imgs.length)return;window._ga
 function galStep(d){galGo((window._galIdx||0)+d)}
 function showThanks(orderNo,custName){
 var app=document.getElementById("app");
-app.innerHTML='<div class="thanks-box"><div class="big-ck">✓</div><h1>شكرًا ليك يا '+escHtml(custName||"بطل")+' 🎉</h1><p>طلبك اتسجل عندنا بنجاح ✅<br>هنكلّمك على رقمك في أقرب وقت نأكد التوفر ونرتّب التوصيل لباب بيتك في أي محافظة.</p><div><span class="ordno">'+escHtml(orderNo||"")+'</span></div><p class="sound-note">🔊 شغّلنا ليك رسالة الشكر الصوتية — لو الصوت ما اشتغلش، اتأكد إن صوت الموبايل شغال.</p><div class="ctas" style="justify-content:center"><a class="btn" href="#/shop">🛍 كمّل تسوق</a><a class="btn ghost" href="#/">🏠 الرئيسية</a></div></div>';
+app.innerHTML='<div class="thanks-box"><div class="big-ck">✓</div><h1>'+T("thankYouPrefix")+escHtml(custName||"بطل")+T("thankYouSuffix")+'</h1><p>'+T("thankYouSuccess")+'<br>'+T("thankYouContact")+'</p><div><span class="ordno">'+escHtml(orderNo||"")+'</span></div><p class="sound-note">'+T("thankYouSound")+'</p><div class="ctas" style="justify-content:center"><a class="btn" href="#/shop">'+T("thankYouContinue")+'</a><a class="btn ghost" href="#/">'+T("thankYouHome")+'</a></div></div>';
 var hs=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior="auto";window.scrollTo(0,0);document.documentElement.style.scrollBehavior=hs;
 playThankYou();
 }
@@ -394,17 +420,17 @@ function confirmOrder(id){
 var p=null;PRODUCTS.forEach(function(x){if(x.id===id)p=x});if(!p)return;
 var errEl=document.getElementById("oferr");
 function fail(msg,focusId){if(errEl)errEl.textContent=msg;var f=focusId?document.getElementById(focusId):null;if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{f.focus()}catch(e){}},350);}return;}
-if(!SEL)return fail("اختار مقاسك الأول 👟");
+if(!SEL)return fail(siteValue("msgChooseSize"));
 var name=(document.getElementById("ofName").value||"").trim();
 var phone=(document.getElementById("ofPhone").value||"").trim().replace(/[\s-]/g,"");
 var city=(document.getElementById("ofCity").value||"").trim();
 var addr=(document.getElementById("ofAddr").value||"").trim();
 var notes=(document.getElementById("ofNotes").value||"").trim();
-if(name.length<3)return fail("اكتب الاسم بالكامل ✍️","ofName");
-if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(phone))return fail("اكتب رقم موبايل مصري صح (11 رقم) 📱","ofPhone");
-if(city.length<2)return fail("اكتب المحافظة / المدينة 📍","ofCity");
-if(addr.length<8)return fail("اكتب العنوان بالتفصيل عشان التوصيل يوصلك بسرعة 🏠","ofAddr");
-var btn=document.getElementById("confirmBtn");if(btn){btn.disabled=true;btn.textContent="جاري تأكيد الطلب… ⏳";}
+if(name.length<3)return fail(siteValue("msgEnterName"),"ofName");
+if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(phone))return fail(siteValue("msgEnterPhone"),"ofPhone");
+if(city.length<2)return fail(siteValue("msgEnterCity"),"ofCity");
+if(addr.length<8)return fail(siteValue("msgEnterAddress"),"ofAddr");
+var btn=document.getElementById("confirmBtn");if(btn){btn.disabled=true;btn.textContent=siteValue("orderSubmitting");}
 var price=variantPrice(p,SEL);
 var orderNo="AO-"+Date.now().toString().slice(-6);
 var order={no:orderNo,date:new Date().toISOString(),status:"جديد",items:[{name:p.name,size:SEL,qty:1,price:price}],ship:0,total:price,payMethod:"عند الاستلام",customer:{name:name,phone:phone,city:city,address:addr+(notes?(" — ملاحظات: "+notes):"")}};
@@ -427,6 +453,8 @@ app.innerHTML=home();
 if(!keepScroll){var _hs=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior="auto";window.scrollTo(0,0);document.body.scrollTop=0;document.documentElement.scrollTop=0;document.documentElement.style.scrollBehavior=_hs;requestAnimationFrame(function(){window.scrollTo(0,0)});}
 }
 window.route=route;
+window.onSiteContentChanged=function(){applySiteContent();route(true);};
+applySiteContent();
 window.addEventListener("hashchange",function(){route();});
 try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
 route();
