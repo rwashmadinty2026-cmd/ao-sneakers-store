@@ -32,6 +32,9 @@ var PRODUCTS = loadStoreList("ao_products_v2", DEFAULT_PRODUCTS);
 var DEFAULT_SITE_CONTENT = {
   whatsappNumber: "201110141818",
   whatsappMessage: "أهلاً، محتاج أستفسر عن موديل من المتجر.",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61589532458209",
+  instagramUrl: "https://www.instagram.com/always.original1/",
+  tiktokUrl: "https://www.tiktok.com/@alwaysoriginal88",
   pageTitle: "Always Original | AO Sneakers Store — أحذية أصلية 100%",
   pageDescription: "Always Original (AO) Sneakers Store. أحذية أصلية 100% بالعلبة من Nike وAdidas وPuma وUnder Armour وNew Balance. توصيل لجميع المحافظات وطلب مباشر من الموقع.",
   socialDescription: "Not Just Sneakers… It's a Lifestyle · Original Pieces Only · Minimal · Clean · Premium",
@@ -43,11 +46,11 @@ var DEFAULT_SITE_CONTENT = {
   aboutKicker: "ABOUT AO", aboutTitle: "Always Original", aboutSubtitle: "مش مجرد محل… أسلوب حياة",
   aboutDescription: "بنقدّم لك أحذية أصلية 100% من أكبر البراندات العالمية — Nike، Adidas، Puma، Under Armour وNew Balance — بالعلبة وبأعلى جودة. فلسفتنا بسيطة: Minimal · Clean · Premium.",
   featureOriginalTitle: "أصلي 100%", featureOriginalText: "قطع أصلية بالعلبة فقط، بدون أي تقليد", featureDeliveryTitle: "جميع المحافظات", featureDeliveryText: "توصيل لباب البيت في أي محافظة", featureSupportTitle: "خدمة عملاء", featureSupportText: "فريقنا جاهز يرد على استفساراتك عبر واتساب.",
-  aboutFacebook: "تابعنا على فيسبوك", ctaTitle: "جاهز تلاقي", ctaAccent: "مقاسك الأصلي؟",
+  aboutFacebook: "تابعنا على فيسبوك", aboutInstagram: "تابعنا على إنستجرام", aboutTikTok: "تابعنا على تيك توك", ctaTitle: "جاهز تلاقي", ctaAccent: "مقاسك الأصلي؟",
   ctaDescription: "اختار الموديل والمقاس، املأ بياناتك، وأكّد الطلب في ثواني — وهنكلّمك نأكد التوفر والسعر والتوصيل لباب بيتك في أي محافظة.",
   ctaShop: "🛍 تصفح المتجر", ctaModels: "👟 شوف الموديلات",
   footerDescription: "Not Just Sneakers… It's a Lifestyle. قطع أصلية فقط — Minimal · Clean · Premium. توصيل لجميع المحافظات.",
-  footerFacebook: "صفحتنا على فيسبوك", footerShopTitle: "تسوق", footerAllProducts: "كل المنتجات", footerRunning: "Running", footerSoccer: "Soccer",
+  footerFacebook: "تابعنا على فيسبوك", footerInstagram: "تابعنا على إنستجرام", footerTikTok: "تابعنا على تيك توك", footerShopTitle: "تسوق", footerAllProducts: "كل المنتجات", footerRunning: "Running", footerSoccer: "Soccer",
   footerContactTitle: "تواصل", footerHours: "مفتوح يومياً", footerWhatsapp: "تواصل واتساب",
   shopKicker: "AO CATALOG", shopTitle: "المتجر الأصلي", shopDescription: "كل القطع أصلية 100% وبالعلبة. صفّي حسب البراند أو الفئة أو المقاس، واطلب مقاسك مباشرة من صفحة المنتج.",
   shopFilters: "⚙ بحث وتصفية", shopSearch: "بحث بالاسم", shopSearchPlaceholder: "مثال: Air Max", shopBrand: "البراند", shopCategory: "الفئة", shopSort: "الترتيب", shopSize: "المقاس", shopMaxPrice: "أقصى سعر:",
@@ -57,14 +60,18 @@ var DEFAULT_SITE_CONTENT = {
   customerNameLabel: "الاسم بالكامل *", customerNamePlaceholder: "مثال: أحمد محمد", customerPhoneLabel: "رقم التليفون *", customerPhonePlaceholder: "01xxxxxxxxx", customerCityLabel: "المحافظة / المدينة *", customerCityPlaceholder: "مثال: المحافظة والمدينة", customerAddressLabel: "العنوان بالتفصيل *", customerAddressPlaceholder: "الشارع ورقم العمارة والعلامة المميزة", customerNotesLabel: "ملاحظات (اختياري)", customerNotesPlaceholder: "أي تفاصيل تحب تقولهالنا عن الطلب أو التوصيل",
   orderConfirm: "✓ تأكيد الطلب", orderPaymentHint: "الدفع عند الاستلام — هنكلّمك على رقمك نأكد الطلب والتوصيل.", productFeatureOriginal: "✓ أصلي 100% بالعلبة", productFeatureDelivery: "➜ توصيل جميع المحافظات", productFeatureInspect: "◎ معاينة عند الاستلام", productServiceLine: "✓ Always Original — التوصيل متاح لجميع المحافظات",
   relatedTitle: "منتجات", relatedAccent: "مشابهة", msgChooseSize: "اختار مقاسك الأول 👟", msgEnterName: "اكتب الاسم بالكامل ✍️", msgEnterPhone: "اكتب رقم موبايل مصري صح (11 رقم) 📱", msgEnterCity: "اكتب المحافظة / المدينة 📍", msgEnterAddress: "اكتب العنوان بالتفصيل عشان التوصيل يوصلك بسرعة 🏠", orderSubmitting: "جاري تأكيد الطلب… ⏳",
-  thankYouPrefix: "شكرًا ليك يا ", thankYouSuffix: " 🎉", thankYouSuccess: "طلبك اتسجل عندنا بنجاح ✅", thankYouContact: "هنكلّمك على رقمك في أقرب وقت نأكد التوفر ونرتّب التوصيل لباب بيتك في أي محافظة.", thankYouSound: "🔊 شغّلنا ليك رسالة الشكر الصوتية — لو الصوت ما اشتغلش، اتأكد إن صوت الموبايل شغال.", thankYouContinue: "🛍 كمّل تسوق", thankYouHome: "🏠 الرئيسية", whatsappFloat: "واتساب"
+  thankYouPrefix: "شكرًا ليك يا ", thankYouSuffix: " 🎉", thankYouSuccess: "طلبك اتسجل عندنا بنجاح ✅", thankYouContact: "هنكلّمك على رقمك في أقرب وقت نأكد التوفر ونرتّب التوصيل لباب بيتك في أي محافظة.", thankYouSound: "🔊 شغّلنا ليك رسالة الشكر الصوتية — لو الصوت ما اشتغلش، اتأكد إن صوت الموبايل شغال.", thankYouContinue: "🛍 كمّل تسوق", thankYouHome: "🏠 الرئيسية"
 };
 
 var SITE_CONTENT_GROUPS = [
   { title: "التواصل", fields: [
     { key: "whatsappNumber", label: "رقم واتساب (بصيغة دولية أو رقم مصري يبدأ بـ 01)", type: "tel" },
-    { key: "whatsappMessage", label: "رسالة واتساب الافتراضية", type: "text" },
-    { key: "whatsappFloat", label: "نص زر واتساب العائم", type: "text" }
+    { key: "whatsappMessage", label: "رسالة واتساب الافتراضية", type: "text" }
+  ]},
+  { title: "اللينكات", fields: [
+    { key: "facebookUrl", label: "رابط فيسبوك", type: "text" },
+    { key: "instagramUrl", label: "رابط إنستجرام", type: "text" },
+    { key: "tiktokUrl", label: "رابط تيك توك", type: "text" }
   ]},
   { title: "عنوان ووصف الصفحة", fields: [
     { key: "pageTitle", label: "عنوان الصفحة في المتصفح", type: "text" },

@@ -39,7 +39,6 @@ nav.main a:hover{color:var(--gold)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn.wa{background:#25d366}
 .btn.sm{padding:9px 18px;font-size:13px}
-.wa-float{position:fixed;z-index:90;right:20px;bottom:20px;display:flex;align-items:center;gap:8px;padding:12px 17px;border-radius:999px;background:#25d366;color:#041b0b;font-weight:900;box-shadow:0 12px 32px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22)}.wa-float:hover{background:#36e277;transform:translateY(-2px)}.wa-float .wa-icon{font-size:21px;line-height:1}
 /* Preloader */
 #preloader{position:fixed;inset:0;z-index:200;background:radial-gradient(700px 420px at 80% -10%,rgba(201,162,39,.16) 0%,transparent 60%),radial-gradient(600px 400px at 10% 110%,rgba(201,162,39,.10) 0%,transparent 55%),#0a0a0a;display:grid;place-items:center;transition:opacity .65s ease,visibility .65s}
 #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
@@ -132,21 +131,13 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-top:8px}
 .feat .ic{color:var(--gold);font-size:20px;font-weight:900}
 .cta{text-align:center}
 .cta p{color:var(--mut);max-width:560px;margin:14px auto 0;line-height:1.9}
+.social-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 footer{border-top:1px solid var(--line);background:#050505}
 .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;padding:52px 0}
 footer p{color:var(--mut);line-height:1.9;margin-top:14px;max-width:420px}
 footer h4{margin-bottom:14px;font-weight:900}
 footer ul{list-style:none;color:var(--mut);line-height:2.1}
 footer ul a:hover{color:var(--gold)}
-.omarx-bar{border-top:1px solid var(--line);margin-top:6px}
-.omarx-in{max-width:1200px;margin:0 auto;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
-.omarx-in img{width:140px;max-width:42vw;height:auto;border-radius:12px;flex:0 0 auto}
-.omarx-txt{font-weight:800;color:#fff;font-size:14px}
-.omarx-txt .latin{color:var(--gold)}
-.omarx-contacts{display:flex;gap:10px 28px;flex-wrap:wrap;font-size:13px;color:var(--mut);font-weight:600}
-.omarx-contacts a{color:var(--gold2);font-weight:700}
-.omarx-contacts a:hover{text-decoration:underline}
-@media(max-width:640px){.omarx-in{flex-direction:column;text-align:center;justify-content:center;padding:24px 20px 86px}.omarx-contacts{justify-content:center;text-align:center}}
 .filters{background:#171717;border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:28px}
 .fgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 label.fl{display:block;font-size:13px;color:var(--mut);font-weight:800}
@@ -240,24 +231,13 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0;background:transpa
 <div>
 <a class="logo" href="#/"><span class="ao">A<b>O</b></span><span class="lt"><b>ALWAYS <span>ORIGINAL</span></b><small>SNEAKERS STORE</small></span></a>
 <p>Not Just Sneakers… It's a Lifestyle. قطع أصلية فقط — Minimal · Clean · Premium. توصيل لجميع المحافظات.</p>
-<p><a class="more" href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">صفحتنا على فيسبوك</a> · <a class="more" href="https://linktr.ee/Alwaysoriginal" target="_blank" rel="noreferrer">Linktree</a></p>
+<p><a class="more" href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">تابعنا على فيسبوك</a> · <a class="more" href="https://www.instagram.com/always.original1/" target="_blank" rel="noreferrer">تابعنا على إنستجرام</a> · <a class="more" href="https://www.tiktok.com/@alwaysoriginal88" target="_blank" rel="noreferrer">تابعنا على تيك توك</a> · <a class="more" href="https://linktr.ee/Alwaysoriginal" target="_blank" rel="noreferrer">Linktree</a></p>
 </div>
 <div><h4>تسوق</h4><ul><li><a href="#/shop">كل المنتجات</a></li><li><a href="#/shop?category=Running">Running</a></li><li><a href="#/shop?category=Soccer">Soccer</a></li></ul></div>
-<div><h4>تواصل</h4><ul><li>توصيل لجميع المحافظات</li><li>مفتوح يومياً</li><li><a href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">فيسبوك</a></li></ul></div>
+<div><h4>تواصل</h4><ul><li>توصيل لجميع المحافظات</li><li>مفتوح يومياً</li><li><a href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">تابعنا على فيسبوك</a></li><li><a href="https://www.instagram.com/always.original1/" target="_blank" rel="noreferrer">تابعنا على إنستجرام</a></li><li><a href="https://www.tiktok.com/@alwaysoriginal88" target="_blank" rel="noreferrer">تابعنا على تيك توك</a></li></ul></div>
 </div>
-</div>
-<div class="omarx-bar">
-  <div class="omarx-in">
-    <img src="/omarx-logo.png" alt="OmarX">
-    <p class="omarx-txt">Design &amp; Production: <span class="latin">OmarX</span></p>
-    <div class="omarx-contacts">
-      <span>Phone: <a href="tel:+201065702869" dir="ltr">01065702869</a></span>
-      <span>Email: <a href="mailto:omarx.company@gmail.com">omarx.company@gmail.com</a></span>
-    </div>
-  </div>
 </div>
 </footer>
-<a class="wa-float" data-wa-link href="https://wa.me/201110141818" target="_blank" rel="noreferrer" aria-label="واتساب"><span class="wa-icon" aria-hidden="true">◉</span><span data-copy-key="whatsappFloat">واتساب</span></a>
 <audio id="thankYouAudio" preload="auto" playsinline><source src="/thank-you.mp3" type="audio/mpeg"><source src="/thank-you.ogg" type="audio/ogg"><source src="/thank-you.wav" type="audio/wav"></audio>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -292,14 +272,18 @@ function siteValue(key){return cleanSiteText(window.AOStore&&AOStore.getSiteCont
 function T(key){return escHtml(siteValue(key));}
 function whatsappDigits(){var d=String(siteValue("whatsappNumber")||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);if(d.indexOf("0")===0)d="20"+d.slice(1);if(d.length===10&&d.charAt(0)==="1")d="20"+d;return d;}
 function whatsappHref(message){var d=whatsappDigits();return d.length>=10&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent(message||siteValue("whatsappMessage")):"https://wa.me/?text="+encodeURIComponent(message||siteValue("whatsappMessage"));}
+function socialLink(urlKey,labelKey,className){var raw=String(siteValue(urlKey)||"").trim(),url;try{url=new URL(raw);if(url.protocol!=="https:"&&url.protocol!=="http:")return"";}catch(e){return"";}return '<a'+(className?' class="'+escHtml(className)+'"':'')+' href="'+escHtml(url.href)+'" target="_blank" rel="noreferrer">'+T(labelKey)+'</a>';}
+function socialLinks(items,className,separator){return items.map(function(item){return socialLink(item[0],item[1],className);}).filter(Boolean).join(separator||" · ");}
+var FOOTER_SOCIALS=[["facebookUrl","footerFacebook"],["instagramUrl","footerInstagram"],["tiktokUrl","footerTikTok"]];
+var ABOUT_SOCIALS=[["facebookUrl","aboutFacebook"],["instagramUrl","aboutInstagram"],["tiktokUrl","aboutTikTok"]];
 function renderSiteFooter(){
 var footer=document.getElementById("siteFooterContent");if(!footer)return;
     footer.innerHTML='<div class="fgrid"><div>'
 +'<a class="logo" href="#/"><span class="ao">A<b>O</b></span><span class="lt"><b>ALWAYS <span>ORIGINAL</span></b><small>SNEAKERS STORE</small></span></a>'
 +'<p>'+T("footerDescription")+'</p>'
-+'<p><a class="more" href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">'+T("footerFacebook")+'</a> · <a class="more" href="https://linktr.ee/Alwaysoriginal" target="_blank" rel="noreferrer">Linktree</a></p>'
++'<p>'+socialLinks(FOOTER_SOCIALS,"more"," · ")+' · <a class="more" href="https://linktr.ee/Alwaysoriginal" target="_blank" rel="noreferrer">Linktree</a></p>'
 +'</div><div><h4>'+T("footerShopTitle")+'</h4><ul><li><a href="#/shop">'+T("footerAllProducts")+'</a></li><li><a href="#/shop?category=Running">'+T("footerRunning")+'</a></li><li><a href="#/shop?category=Soccer">'+T("footerSoccer")+'</a></li></ul></div>'
-+'<div><h4>'+T("footerContactTitle")+'</h4><ul><li>'+T("footerHours")+'</li><li><a href="'+escHtml(whatsappHref())+'" target="_blank" rel="noreferrer">'+T("footerWhatsapp")+' · <span dir="ltr">+'+escHtml(whatsappDigits())+'</span></a></li><li><a href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">'+T("footerFacebook")+'</a></li></ul></div>'
++'<div><h4>'+T("footerContactTitle")+'</h4><ul><li>'+T("footerHours")+'</li><li><a href="'+escHtml(whatsappHref())+'" target="_blank" rel="noreferrer">'+T("footerWhatsapp")+' · <span dir="ltr">+'+escHtml(whatsappDigits())+'</span></a></li><li>'+socialLinks(FOOTER_SOCIALS,"more"," · ")+'</li></ul></div>'
 +'</div>';
 }
 function applySiteContent(){
@@ -330,7 +314,7 @@ return '<section class="hero"><video class="bg desk" autoplay muted loop playsin
 +'<div><div class="kicker">'+T("aboutKicker")+'</div><h2>'+T("aboutTitle")+'<span style="display:block;color:var(--gold);font-style:italic;font-size:.72em">'+T("aboutSubtitle")+'</span></h2>'
 +'<p>'+T("aboutDescription")+'</p>'
 +'<div class="feats"><div class="feat"><div class="ic">✓</div><b>'+T("featureOriginalTitle")+'</b><p>'+T("featureOriginalText")+'</p></div><div class="feat"><div class="ic">➜</div><b>'+T("featureDeliveryTitle")+'</b><p>'+T("featureDeliveryText")+'</p></div><div class="feat"><div class="ic">◎</div><b>'+T("featureSupportTitle")+'</b><p>'+T("featureSupportText")+'</p></div></div>'
-+'<p style="margin-top:24px"><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61589532458209" target="_blank" rel="noreferrer">'+T("aboutFacebook")+'</a></p>'
++'<div class="social-actions">'+socialLinks(ABOUT_SOCIALS,"btn ghost"," ")+'</div>'
 +'</div></div></section>'
 +'<section class="cta" id="contact"><div class="wrap"><h2>'+T("ctaTitle")+' <span style="color:var(--gold);font-style:italic">'+T("ctaAccent")+'</span></h2><p>'+T("ctaDescription")+'</p><div class="ctas" style="justify-content:center"><a class="btn" href="#/shop">'+T("ctaShop")+'</a><a class="btn ghost" href="#/shop">'+T("ctaModels")+'</a></div></div></section>';
 }
